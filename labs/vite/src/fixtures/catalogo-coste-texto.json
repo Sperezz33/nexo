@@ -1,0 +1,13 @@
+{
+  "heroes": [
+    {
+      "id": 1,
+      "nombre": "Voltaria",
+      "rol": "Vanguardia",
+      "fuerza": 45,
+      "inteligencia": 50,
+      "velocidad": 40,
+      "coste": "18"
+    }
+  ]
+}
