@@ -1,8 +1,7 @@
 import type { Heroe } from "./tipos";
 
 // Media de las tres estadísticas de un héroe, sin redondear.
-const media = ({ fuerza, inteligencia, velocidad }: Heroe): number =>
-  (fuerza + inteligencia + velocidad) / 3;
+const media = ({ fuerza, inteligencia, velocidad }: Heroe): number => (fuerza + inteligencia + velocidad) / 3;
 
 // Coste, potencia y roles de un equipo.
 // - reduce acumula coste y la suma de medias en una sola pasada.

@@ -18,14 +18,20 @@ export function EstadoCatalogo(props: Props) {
   const { estado, heroes, error, onReintentar, onSeleccionar } = props;
 
   if (estado === "cargando") {
-    return <p role="status" className="estado-catalogo">Buscando héroes…</p>;
+    return (
+      <p role="status" className="estado-catalogo">
+        Buscando héroes…
+      </p>
+    );
   }
 
   if (estado === "error") {
     return (
       <div role="alert" className="estado-catalogo">
         <p>{error ?? "No pudimos cargar el catálogo."}</p>
-        <button type="button" onClick={onReintentar}>Reintentar</button>
+        <button type="button" onClick={onReintentar}>
+          Reintentar
+        </button>
       </div>
     );
   }
@@ -38,7 +44,9 @@ export function EstadoCatalogo(props: Props) {
     <ul className="estado-catalogo lista-rapida" aria-label="Acceso rápido">
       {heroes.map(heroe => (
         <li key={heroe.id}>
-          <button type="button" onClick={() => onSeleccionar(heroe.id)}>{heroe.nombre}</button>
+          <button type="button" onClick={() => onSeleccionar(heroe.id)}>
+            {heroe.nombre}
+          </button>
         </li>
       ))}
     </ul>

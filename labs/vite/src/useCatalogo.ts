@@ -15,7 +15,10 @@ async function pedirDatos(api: string, signal: AbortSignal): Promise<DatosCatalo
     const json = (await import("./fixtures/catalogo-coste-texto.json")).default;
     return { ...validarCatalogo(json), lugares: new Map() };
   }
-  const [catalogo, lugares] = await cargarEnParalelo<unknown, unknown>([api + "/catalogo", api + "/lugares"], signal);
+  const [catalogo, lugares] = await cargarEnParalelo<unknown, unknown>(
+    [api + "/catalogo", api + "/lugares"],
+    signal,
+  );
   const { results } = lugaresSchema.parse(lugares);
   return { ...validarCatalogo(catalogo), lugares: new Map(results.map(({ id, nombre }) => [id, nombre])) };
 }
