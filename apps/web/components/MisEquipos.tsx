@@ -35,7 +35,8 @@ type Datos =
   | { estado: "error"; mensaje: string }
   | { estado: "listo"; equipos: Equipo[]; asignaciones: Asignacion[] };
 
-const mismosIds = (a: number[], b: number[]) => a.length === b.length && a.every((id, i) => id === b[i]);
+// Compara integrantes como conjunto: el orden de las casillas no cuenta como cambio.
+const mismosIds = (a: number[], b: number[]) => a.length === b.length && a.every(id => b.includes(id));
 
 // Equipos y asignaciones guardados en la API. Todo sale de GET /equipos y
 // GET /asignaciones: después de crear, editar o eliminar se vuelve a consultar.
@@ -53,11 +54,10 @@ export function MisEquipos({ heroes, misiones }: Props) {
 
   // Un 401 significa token vencido o revocado: se limpia la sesión y se pide ingresar.
   const fallar = useCallback(
-    (error: unknown) => {
+    (error: unknown, pista409 = "") => {
       const { mensaje, status } = describirError(error);
       if (status === 401) limpiarSesion();
-      const extra = status === 409 ? " Elimina primero sus asignaciones." : "";
-      setAviso({ tipo: "alert", texto: `${mensaje}${extra}` });
+      setAviso({ tipo: "alert", texto: status === 409 && pista409 ? `${mensaje}. ${pista409}` : mensaje });
     },
     [limpiarSesion],
   );
@@ -90,7 +90,7 @@ export function MisEquipos({ heroes, misiones }: Props) {
   }, [consultar]);
 
   // Ejecuta una operación, muestra el resultado y vuelve a consultar la API.
-  const operar = async (operacion: () => Promise<unknown>, exito: string) => {
+  const operar = async (operacion: () => Promise<unknown>, exito: string, pista409?: string) => {
     if (!token) return;
     setAviso(null);
     try {
@@ -99,7 +99,7 @@ export function MisEquipos({ heroes, misiones }: Props) {
       await recargar();
       return true;
     } catch (error) {
-      fallar(error);
+      fallar(error, pista409);
       return false;
     }
   };
@@ -149,7 +149,11 @@ export function MisEquipos({ heroes, misiones }: Props) {
   const confirmarEliminar = async () => {
     dialogo.current?.close();
     if (porEliminar && token) {
-      await operar(() => eliminarEquipo(token, porEliminar.id), `Equipo «${porEliminar.nombre}» eliminado`);
+      await operar(
+        () => eliminarEquipo(token, porEliminar.id),
+        `Equipo «${porEliminar.nombre}» eliminado`,
+        "Quita primero sus asignaciones.",
+      );
     }
     setPorEliminar(null);
   };
