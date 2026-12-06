@@ -20,6 +20,15 @@ const paginaSchema = z.object({
   results: z.array(heroeSchema),
 });
 
+const lugaresSchema = z.object({
+  lugares: z.array(z.object({ id: z.number().int().positive(), nombre: z.string() })),
+});
+
+// Lugares del catálogo para el formulario de nueva misión.
+export async function lugaresValidados() {
+  return validar(lugaresSchema, await cargarCatalogoServidor(API_NEXO)).lugares;
+}
+
 export async function catalogoValidado(): Promise<Catalogo> {
   return validarCatalogo(await cargarCatalogoServidor(API_NEXO));
 }
