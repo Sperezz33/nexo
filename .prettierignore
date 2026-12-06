@@ -4,3 +4,5 @@ package-lock.json
 apps/web/.next
 playwright-report
 test-results
+.claude
+apps/web/next-env.d.ts
