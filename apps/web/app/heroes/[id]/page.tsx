@@ -1,24 +1,24 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { heroeSchema } from "../../../../../packages/dominio/esquemas";
 import { estadisticas } from "../../../../../packages/dominio/resumir";
-import { API_NEXO } from "../../../lib/config";
+import { heroeValidado } from "../../../lib/catalogo";
 
 type Props = {
   params: Promise<{ id: string }>;
 };
 
 // Expediente de un héroe. La ruta funciona al abrirla o recargarla directamente porque
-// el servidor consulta la API con el id del segmento dinámico.
+// el servidor consulta la API con el id del segmento dinámico (obtenerHeroe).
 export default async function ExpedienteHeroe({ params }: Props) {
   const { id } = await params;
   const numero = Number(id);
   if (!Number.isInteger(numero) || numero <= 0) notFound();
 
-  const respuesta = await fetch(`${API_NEXO}/heroes/${numero}`, { cache: "no-store" });
-  if (respuesta.status === 404) notFound();
-  if (!respuesta.ok) throw new Error(`Error ${respuesta.status} al cargar el héroe ${numero}`);
-  const heroe = heroeSchema.parse(await respuesta.json());
+  // obtenerHeroe (paso 17): un 404 de la API muestra not-found; otro error llega a error.tsx.
+  const heroe = await heroeValidado(numero).catch((error: unknown) => {
+    if ((error as { status?: number }).status === 404) notFound();
+    throw error;
+  });
   const { arte } = heroe;
 
   return (
