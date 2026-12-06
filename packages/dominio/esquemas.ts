@@ -30,7 +30,13 @@ export const misionSchema = z.object({
   presupuesto: z.number().nonnegative(),
   objetivo: z.number().nonnegative(),
   rolesRequeridos: z.array(z.string()),
+  lugarId: z.number().int().positive().optional(),
 }) satisfies z.ZodType<Mision>;
+
+// Respuesta paginada de /lugares: solo usamos id y nombre.
+export const lugaresSchema = z.object({
+  results: z.array(z.object({ id: z.number().int().positive(), nombre: z.string() })),
+});
 
 // misiones es opcional para que un catálogo solo de héroes siga siendo válido.
 export const catalogoSchema = z.object({
