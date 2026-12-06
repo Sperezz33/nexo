@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { Heroe } from "./tipos";
+import type { Heroe, Mision } from "./tipos";
 
 // Validación en ejecución de lo que devuelve la API. El tipo Heroe solo existe al
 // compilar: si la API manda un coste como texto, TypeScript no se entera; Zod sí.
@@ -24,16 +24,30 @@ export const heroeSchema = z.object({
     .optional(),
 }) satisfies z.ZodType<Heroe>;
 
-export const catalogoSchema = z.object({ heroes: z.array(heroeSchema) });
+export const misionSchema = z.object({
+  id: z.number().int().positive(),
+  nombre: z.string(),
+  presupuesto: z.number().nonnegative(),
+  objetivo: z.number().nonnegative(),
+  rolesRequeridos: z.array(z.string()),
+}) satisfies z.ZodType<Mision>;
 
-// Devuelve los héroes validados o lanza un Error con la primera ruta inválida,
+// misiones es opcional para que un catálogo solo de héroes siga siendo válido.
+export const catalogoSchema = z.object({
+  heroes: z.array(heroeSchema),
+  misiones: z.array(misionSchema).optional().default([]),
+});
+
+export type Catalogo = { heroes: Heroe[]; misiones: Mision[] };
+
+// Devuelve el catálogo validado o lanza un Error con la primera ruta inválida,
 // por ejemplo «heroes.0.coste: Invalid input: expected number, received string».
-export function validarCatalogo(datos: unknown): Heroe[] {
+export function validarCatalogo(datos: unknown): Catalogo {
   const resultado = catalogoSchema.safeParse(datos);
   if (!resultado.success) {
     const problema = resultado.error.issues[0];
     const ruta = problema.path.map(String).join(".");
     throw new Error(`Catálogo inválido: ${ruta}: ${problema.message}`);
   }
-  return resultado.data.heroes;
+  return resultado.data;
 }
