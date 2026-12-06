@@ -1,4 +1,5 @@
 import type { Heroe } from "../../../packages/dominio/tipos";
+import { estadisticas } from "../../../packages/dominio/resumir";
 
 type Props = {
   heroe: Heroe;
@@ -28,6 +29,11 @@ export function TarjetaHeroe({ heroe, onReclutar, seleccionada = false }: Props)
         <small>{heroe.rol}</small>
         <h3>{heroe.nombre}</h3>
         <p>{heroe.coste} créditos</p>
+        <dl className="estadisticas">
+          {estadisticas(heroe).map(([nombre, valor]) => (
+            <div key={nombre}><dt>{nombre}</dt><dd>{valor}</dd></div>
+          ))}
+        </dl>
         <button type="button" onClick={() => onReclutar(heroe)} aria-pressed={seleccionada}>
           Reclutar
         </button>
