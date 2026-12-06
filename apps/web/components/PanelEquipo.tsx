@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import type { Heroe, Mision } from "../../../packages/dominio/tipos";
 import { resumirEquipo, rolesFaltantes } from "../../../packages/dominio/resumir";
 import { useEquipo } from "../context/equipo";
 import { useSesion } from "../context/sesion";
+import { equipoSchema, type DatosEquipo, type EntradaFormulario } from "../lib/formulario";
 import { crearEquipo } from "../lib/servicios";
 import { Pendiente } from "./Pendiente";
 
@@ -14,62 +17,62 @@ type Props = {
   heroes: Heroe[];
 };
 
-type Envio =
-  | { estado: "inactivo" }
-  | { estado: "enviando" }
-  | { estado: "guardado"; nombre: string }
-  | { estado: "error"; mensaje: string };
-
-// Panel lateral de la formación: el equipo actual, sus cifras y el botón para guardar.
+// Panel lateral de la formación: el equipo actual, sus cifras y el formulario para guardar.
+// React Hook Form + zodResolver validan con el mismo equipoSchema que leerFormulario.
 export function PanelEquipo({ mision, heroes }: Props) {
   const { ids, despachar } = useEquipo();
-  const { sesion } = useSesion();
-  const [nombre, setNombre] = useState("");
-  const [envio, setEnvio] = useState<Envio>({ estado: "inactivo" });
+  const { sesion, limpiarSesion } = useSesion();
+  const [guardado, setGuardado] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    setError,
+    formState: { errors, isSubmitting, isSubmitted },
+  } = useForm<EntradaFormulario, unknown, DatosEquipo>({
+    resolver: zodResolver(equipoSchema),
+    defaultValues: { nombre: "", integrantes: ids },
+  });
+
+  // Campos dinámicos: los integrantes salen del EquipoContext. Cada vez que se recluta
+  // o se retira un héroe, el valor del formulario se actualiza (y se revalida si ya se envió).
+  useEffect(() => {
+    setValue("integrantes", ids, { shouldValidate: isSubmitted });
+  }, [ids, isSubmitted, setValue]);
 
   // Los datos de cada héroe salen del catálogo; el Context solo guarda IDs.
   const integrantes = heroes.filter(heroe => ids.includes(heroe.id));
   const { coste, potencia } = resumirEquipo(integrantes);
   const faltan = rolesFaltantes(integrantes, mision.rolesRequeridos);
 
-  const guardar = async (evento: FormEvent) => {
-    evento.preventDefault();
+  // Solo llega aquí con success de Zod: data ya trae el nombre recortado y los IDs numéricos.
+  const guardar = async (datos: DatosEquipo) => {
     if (!sesion) return;
-    setEnvio({ estado: "enviando" });
+    setGuardado(null);
     try {
-      const creado = (await crearEquipo(sesion.token, { nombre: nombre.trim(), integrantes: ids })) as {
-        nombre?: string;
-      };
-      setEnvio({ estado: "guardado", nombre: creado.nombre ?? nombre });
+      const creado = (await crearEquipo(sesion.token, datos)) as { nombre?: unknown };
+      setGuardado(typeof creado?.nombre === "string" ? creado.nombre : datos.nombre);
     } catch (error) {
-      setEnvio({ estado: "error", mensaje: error instanceof Error ? error.message : "Error desconocido" });
+      const status = (error as { status?: number }).status;
+      if (status === 401) limpiarSesion();
+      // Errores del servidor (400, 401, 409, red) junto al botón de guardar.
+      setError("root.servidor", {
+        message:
+          status === undefined
+            ? `Sin conexión con la API: ${(error as Error).message}. Vuelve a intentarlo.`
+            : `${(error as Error).message} (${status})`,
+      });
     }
   };
+
+  const errorIntegrantes = errors.integrantes?.message ?? errors.integrantes?.root?.message;
 
   return (
     <aside className="panel-equipo" aria-label="Tu equipo">
       <p className="kicker">
         {mision.nombre} · {ids.length} de 4 héroes
       </p>
-      <ol aria-label="Puestos del escuadrón">
-        {Array.from({ length: 4 }, (_, puesto) => {
-          const heroe = integrantes[puesto];
-          return (
-            <li key={puesto}>
-              {heroe ? (
-                <>
-                  {heroe.nombre} ({heroe.rol}){" "}
-                  <button type="button" onClick={() => despachar({ tipo: "retirar", id: heroe.id })}>
-                    Retirar <span className="visualmente-oculto">a {heroe.nombre}</span>
-                  </button>
-                </>
-              ) : (
-                "Puesto libre"
-              )}
-            </li>
-          );
-        })}
-      </ol>
       <dl className="estadisticas">
         <div>
           <dt>Coste</dt>
@@ -90,23 +93,63 @@ export function PanelEquipo({ mision, heroes }: Props) {
       </dl>
       {coste > mision.presupuesto && <p role="alert">El equipo supera el presupuesto.</p>}
 
-      {sesion ? (
-        <form onSubmit={guardar}>
-          <div className="campo">
-            <label htmlFor="nombre-equipo">Nombre del equipo</label>
-            <input id="nombre-equipo" value={nombre} onChange={evento => setNombre(evento.target.value)} />
-          </div>
-          <button type="submit" disabled={envio.estado === "enviando"}>
-            {envio.estado === "enviando" ? "Guardando…" : "Guardar equipo"}
-          </button>
-          {envio.estado === "guardado" && <p role="status">Equipo guardado: {envio.nombre}</p>}
-          {envio.estado === "error" && <p role="alert">{envio.mensaje}</p>}
-        </form>
-      ) : (
-        <p>
-          <Link href="/ingresar">Ingresa</Link> para guardar el equipo.
-        </p>
-      )}
+      <form onSubmit={handleSubmit(guardar)} noValidate>
+        <fieldset aria-describedby={errorIntegrantes ? "error-integrantes" : undefined}>
+          <legend>Puestos del escuadrón</legend>
+          <ol>
+            {Array.from({ length: 4 }, (_, puesto) => {
+              const heroe = integrantes[puesto];
+              return (
+                <li key={puesto}>
+                  {heroe ? (
+                    <>
+                      {heroe.nombre} ({heroe.rol}){" "}
+                      <button type="button" onClick={() => despachar({ tipo: "retirar", id: heroe.id })}>
+                        Retirar <span className="visualmente-oculto">a {heroe.nombre}</span>
+                      </button>
+                    </>
+                  ) : (
+                    "Puesto libre"
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {errorIntegrantes && (
+            <p id="error-integrantes" className="error-campo">
+              {errorIntegrantes}
+            </p>
+          )}
+        </fieldset>
+
+        {sesion ? (
+          <>
+            <div className="campo">
+              <label htmlFor="nombre-equipo">Nombre del equipo</label>
+              <input
+                id="nombre-equipo"
+                aria-invalid={Boolean(errors.nombre)}
+                aria-describedby={errors.nombre ? "error-nombre" : undefined}
+                {...register("nombre")}
+              />
+              {errors.nombre && (
+                <p id="error-nombre" className="error-campo">
+                  {errors.nombre.message}
+                </p>
+              )}
+            </div>
+            <button type="submit" className="boton-primario" disabled={isSubmitting}>
+              {isSubmitting ? "Guardando…" : "Guardar equipo"}
+            </button>
+            {guardado && <p role="status">Equipo guardado: {guardado}</p>}
+            {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}
+          </>
+        ) : (
+          <p>
+            <Link href="/ingresar">Ingresa</Link> para guardar el equipo.
+          </p>
+        )}
+      </form>
       <Pendiente pasos={[21, 22]} titulo="Asignar a la misión">
         Valida la respuesta con interpretarEquipo (paso 21) y asigna el equipo a la misión con asignarEquipo
         por GraphQL (paso 22) o con crearAsignacion.
