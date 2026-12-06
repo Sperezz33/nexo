@@ -1,11 +1,16 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { type EstadoCarga, cargando, conError, listo } from "../../../packages/dominio/estado";
-import { validarCatalogo } from "../../../packages/dominio/esquemas";
+import { type Catalogo, validarCatalogo } from "../../../packages/dominio/esquemas";
+import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { reclutar, retirar, MAXIMO_INTEGRANTES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
+
+// Import dinámico: el briefing solo se descarga cuando alguien lo abre. En el build
+// aparece como un chunk aparte (BriefingMision-*.js) que no está en la carga inicial.
+const BriefingMision = lazy(() => import("./BriefingMision"));
 
 const API = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1";
 
@@ -21,12 +26,13 @@ async function pedirCatalogo(signal: AbortSignal): Promise<unknown> {
 }
 
 export function App() {
-  const [catalogo, setCatalogo] = useState<EstadoCarga<Heroe[]>>(cargando());
+  const [catalogo, setCatalogo] = useState<EstadoCarga<Catalogo>>(cargando());
   const [equipo, setEquipo] = useState<Heroe[]>([]);
   const onReclutar = (heroe: Heroe) => setEquipo(actual => reclutar(actual, heroe));
   const onRetirar = (id: number) => setEquipo(actual => retirar(actual, id));
   const [intento, setIntento] = useState(0);
   const [busqueda, setBusqueda] = useState("");
+  const [verBriefing, setVerBriefing] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -39,7 +45,9 @@ export function App() {
     return () => controller.abort();
   }, [intento]);
 
-  const visibles = catalogo.estado === "listo" ? filtrarHeroes(catalogo.datos, busqueda) : [];
+  const visibles = catalogo.estado === "listo" ? filtrarHeroes(catalogo.datos.heroes, busqueda) : [];
+  const mision = catalogo.estado === "listo" ? catalogo.datos.misiones[0] : undefined;
+  const etiqueta = etiquetaMision(mision);
   const resumen = resumirEquipo(equipo);
 
   return <main>
@@ -47,7 +55,13 @@ export function App() {
     {catalogo.estado === "cargando" && <p role="status">Buscando héroes…</p>}
     {catalogo.estado === "error" && <div role="alert"><p>{catalogo.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div>}
     {catalogo.estado === "listo" && <>
-      <h2>{catalogo.datos.length} héroes disponibles</h2>
+      <section className="mision" aria-label="Misión activa">
+        <p className="kicker">Misión activa</p>
+        <h2>{etiqueta.nombre} · {etiqueta.presupuesto} créditos</h2>
+        <button type="button" onClick={() => setVerBriefing(v => !v)} aria-expanded={verBriefing}>{verBriefing ? "Ocultar briefing" : "Ver briefing"}</button>
+        {verBriefing && mision && <Suspense fallback={<p role="status">Cargando briefing…</p>}><BriefingMision mision={mision} /></Suspense>}
+      </section>
+      <h2>{catalogo.datos.heroes.length} héroes disponibles</h2>
       <label className="buscador">Buscar por nombre
         <input type="search" value={busqueda} onChange={evento => setBusqueda(evento.target.value)} placeholder="Ej.: Bruma" />
       </label>
