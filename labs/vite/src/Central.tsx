@@ -7,7 +7,7 @@ import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import { EstadoCatalogo } from "./EstadoCatalogo";
 import { useCatalogo } from "./useCatalogo";
-import { useEquipo } from "./EquipoContext";
+import { useEquipo } from "./useEquipo";
 
 // Import dinámico: el briefing solo se descarga cuando alguien lo abre. En el build
 // aparece como un chunk aparte (BriefingMision-*.js) que no está en la carga inicial.

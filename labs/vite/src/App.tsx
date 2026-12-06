@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Central } from "./Central";
-import { EquipoProveedor, useEquipo } from "./EquipoContext";
+import { EquipoProveedor } from "./EquipoContext";
+import { useEquipo } from "./useEquipo";
 
 function ResumenOculto() {
   const { ids } = useEquipo();
