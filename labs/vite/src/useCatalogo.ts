@@ -15,7 +15,10 @@ async function pedirDatos(api: string, signal: AbortSignal): Promise<DatosCatalo
     const json = (await import("./fixtures/catalogo-coste-texto.json")).default;
     return { ...validarCatalogo(json), lugares: new Map() };
   }
-  const [catalogo, lugares] = await cargarEnParalelo<unknown, unknown>([api + "/catalogo", api + "/lugares"], signal);
+  const [catalogo, lugares] = await cargarEnParalelo<unknown, unknown>(
+    [api + "/catalogo", api + "/lugares"],
+    signal,
+  );
   const { results } = lugaresSchema.parse(lugares);
   return { ...validarCatalogo(catalogo), lugares: new Map(results.map(({ id, nombre }) => [id, nombre])) };
 }
@@ -30,7 +33,6 @@ export function useCatalogo(api: string) {
   useEffect(() => {
     const controller = new AbortController();
     peticion.current = controller;
-    setEstado(cargando());
     pedirDatos(api, controller.signal)
       .then(datos => setEstado(listo(datos)))
       .catch((e: unknown) => {
@@ -45,7 +47,12 @@ export function useCatalogo(api: string) {
   // useCallback no es por rendimiento: da una referencia estable a las funciones
   // que se pasan a botones. No se añadió más memoización porque no hubo una
   // medición que la justificara.
-  const reintentar = useCallback(() => setIntento(n => n + 1), []);
+  // El estado "cargando" se pone en el evento (no dentro del efecto) para evitar un
+  // render en cascada; la carga inicial ya empieza en "cargando".
+  const reintentar = useCallback(() => {
+    setEstado(cargando());
+    setIntento(n => n + 1);
+  }, []);
   const cancelar = useCallback(() => {
     peticion.current?.abort();
     setEstado(conError("Carga cancelada. Puedes reintentar."));

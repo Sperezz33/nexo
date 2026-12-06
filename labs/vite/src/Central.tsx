@@ -7,7 +7,7 @@ import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 import { EstadoCatalogo } from "./EstadoCatalogo";
 import { useCatalogo } from "./useCatalogo";
-import { useEquipo } from "./EquipoContext";
+import { useEquipo } from "./useEquipo";
 
 // Import dinámico: el briefing solo se descarga cuando alguien lo abre. En el build
 // aparece como un chunk aparte (BriefingMision-*.js) que no está en la carga inicial.
@@ -34,13 +34,25 @@ export function Central() {
 
   const nada = () => {};
   if (catalogo.estado === "cargando") {
-    return <div>
-      <EstadoCatalogo estado="cargando" heroes={[]} onReintentar={reintentar} onSeleccionar={nada} />
-      <button type="button" onClick={cancelar}>Cancelar carga</button>
-    </div>;
+    return (
+      <div>
+        <EstadoCatalogo estado="cargando" heroes={[]} onReintentar={reintentar} onSeleccionar={nada} />
+        <button type="button" onClick={cancelar}>
+          Cancelar carga
+        </button>
+      </div>
+    );
   }
   if (catalogo.estado === "error") {
-    return <EstadoCatalogo estado="error" heroes={[]} error={catalogo.mensaje} onReintentar={reintentar} onSeleccionar={nada} />;
+    return (
+      <EstadoCatalogo
+        estado="error"
+        heroes={[]}
+        error={catalogo.mensaje}
+        onReintentar={reintentar}
+        onSeleccionar={nada}
+      />
+    );
   }
 
   const { heroes, misiones, lugares } = catalogo.datos;
@@ -52,37 +64,89 @@ export function Central() {
   const equipo = heroes.filter(heroe => ids.includes(heroe.id));
   const resumen = resumirEquipo(equipo);
 
-  return <>
-    <section className="mision" aria-label="Misión activa">
-      <p className="kicker">Misión activa</p>
-      <h2>{etiqueta.nombre} · {etiqueta.presupuesto} créditos</h2>
-      {mision?.lugarId !== undefined && <p>Lugar: {lugares.get(mision.lugarId) ?? "desconocido"}</p>}
-      <button type="button" onClick={() => setVerBriefing(v => !v)} aria-expanded={verBriefing}>{verBriefing ? "Ocultar briefing" : "Ver briefing"}</button>
-      {verBriefing && mision && <Suspense fallback={<p role="status">Cargando briefing…</p>}><BriefingMision mision={mision} /></Suspense>}
-    </section>
-    <h2>{heroes.length} héroes disponibles</h2>
-    <label className="buscador">Buscar por nombre
-      <input type="search" value={busqueda} onChange={evento => setBusqueda(evento.target.value)} placeholder="Ej.: Bruma" />
-    </label>
-    <label className="buscador">Rol
-      <select value={rol} onChange={evento => setRol(evento.target.value)}>
-        <option value="">Todos</option>
-        {roles.map(nombre => <option key={nombre} value={nombre}>{nombre}</option>)}
-      </select>
-    </label>
-    <p><a href={`${location.pathname}?${consulta}`}>Compartir filtros</a></p>
-    <section className="equipo" aria-label="Tu equipo">
-      <h3>Tu equipo · {equipo.length} de {MAXIMO_INTEGRANTES}</h3>
-      <p role="status" className="seleccion">{equipo.length === 0 ? "Aún no has reclutado a nadie." : `${resumen.coste} créditos · ${resumen.potencia} de potencia · roles: ${resumen.roles.join(", ")}`}</p>
-      <ul>{equipo.map(integrante => (
-        <li key={integrante.id}>{integrante.nombre} <button type="button" onClick={() => despachar({ tipo: "retirar", id: integrante.id })}>Retirar</button></li>
-      ))}</ul>
-      {ids.length > 0 && <button type="button" onClick={() => despachar({ tipo: "vaciar" })}>Vaciar equipo</button>}
-    </section>
-    <h3>Reclutar rápido</h3>
-    <EstadoCatalogo estado="listo" heroes={visibles} onReintentar={reintentar} onSeleccionar={id => despachar({ tipo: "añadir", id })} />
-    <div className="catalogo">{visibles.map(heroe => (
-      <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={({ id }) => despachar({ tipo: "añadir", id })} seleccionada={ids.includes(heroe.id)} />
-    ))}</div>
-  </>;
+  return (
+    <>
+      <section className="mision" aria-label="Misión activa">
+        <p className="kicker">Misión activa</p>
+        <h2>
+          {etiqueta.nombre} · {etiqueta.presupuesto} créditos
+        </h2>
+        {mision?.lugarId !== undefined && <p>Lugar: {lugares.get(mision.lugarId) ?? "desconocido"}</p>}
+        <button type="button" onClick={() => setVerBriefing(v => !v)} aria-expanded={verBriefing}>
+          {verBriefing ? "Ocultar briefing" : "Ver briefing"}
+        </button>
+        {verBriefing && mision && (
+          <Suspense fallback={<p role="status">Cargando briefing…</p>}>
+            <BriefingMision mision={mision} />
+          </Suspense>
+        )}
+      </section>
+      <h2>{heroes.length} héroes disponibles</h2>
+      <label className="buscador">
+        Buscar por nombre
+        <input
+          type="search"
+          value={busqueda}
+          onChange={evento => setBusqueda(evento.target.value)}
+          placeholder="Ej.: Bruma"
+        />
+      </label>
+      <label className="buscador">
+        Rol
+        <select value={rol} onChange={evento => setRol(evento.target.value)}>
+          <option value="">Todos</option>
+          {roles.map(nombre => (
+            <option key={nombre} value={nombre}>
+              {nombre}
+            </option>
+          ))}
+        </select>
+      </label>
+      <p>
+        <a href={`${location.pathname}?${consulta}`}>Compartir filtros</a>
+      </p>
+      <section className="equipo" aria-label="Tu equipo">
+        <h3>
+          Tu equipo · {equipo.length} de {MAXIMO_INTEGRANTES}
+        </h3>
+        <p role="status" className="seleccion">
+          {equipo.length === 0
+            ? "Aún no has reclutado a nadie."
+            : `${resumen.coste} créditos · ${resumen.potencia} de potencia · roles: ${resumen.roles.join(", ")}`}
+        </p>
+        <ul>
+          {equipo.map(integrante => (
+            <li key={integrante.id}>
+              {integrante.nombre}{" "}
+              <button type="button" onClick={() => despachar({ tipo: "retirar", id: integrante.id })}>
+                Retirar
+              </button>
+            </li>
+          ))}
+        </ul>
+        {ids.length > 0 && (
+          <button type="button" onClick={() => despachar({ tipo: "vaciar" })}>
+            Vaciar equipo
+          </button>
+        )}
+      </section>
+      <h3>Reclutar rápido</h3>
+      <EstadoCatalogo
+        estado="listo"
+        heroes={visibles}
+        onReintentar={reintentar}
+        onSeleccionar={id => despachar({ tipo: "añadir", id })}
+      />
+      <div className="catalogo">
+        {visibles.map(heroe => (
+          <TarjetaHeroe
+            key={heroe.id}
+            heroe={heroe}
+            onReclutar={({ id }) => despachar({ tipo: "añadir", id })}
+            seleccionada={ids.includes(heroe.id)}
+          />
+        ))}
+      </div>
+    </>
+  );
 }

@@ -31,7 +31,10 @@ export function TarjetaHeroe({ heroe, onReclutar, seleccionada = false }: Props)
         <p>{heroe.coste} créditos</p>
         <dl className="estadisticas">
           {estadisticas(heroe).map(([nombre, valor]) => (
-            <div key={nombre}><dt>{nombre}</dt><dd>{valor}</dd></div>
+            <div key={nombre}>
+              <dt>{nombre}</dt>
+              <dd>{valor}</dd>
+            </div>
           ))}
         </dl>
         <button type="button" onClick={() => onReclutar(heroe)} aria-pressed={seleccionada}>
