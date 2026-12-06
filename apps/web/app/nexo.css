@@ -79,3 +79,39 @@ button {
   margin: 1rem 0;
   padding-left: 1.25rem;
 }
+.lista-equipos {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+  list-style: none;
+}
+.lista-equipos > li {
+  padding: 1rem;
+  border: 1px solid #c9d3cc;
+  border-radius: 8px;
+}
+.fila-formulario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.opcion {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin: 0.25rem 0.75rem 0.25rem 0;
+}
+fieldset {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid #c9d3cc;
+}
+dialog {
+  margin: auto;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
