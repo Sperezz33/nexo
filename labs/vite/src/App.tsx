@@ -1,7 +1,8 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { type EstadoCarga, cargando, conError, listo } from "../../../packages/dominio/estado";
-import { type Catalogo, validarCatalogo } from "../../../packages/dominio/esquemas";
+import { type Catalogo, lugaresSchema, validarCatalogo } from "../../../packages/dominio/esquemas";
+import { cargarEnParalelo, fueCancelada } from "../../../packages/dominio/cargar";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
@@ -18,15 +19,22 @@ const API = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fl
 // texto, para comprobar que la validación lo rechaza y la UI muestra el error.
 const fixture = new URLSearchParams(location.search).get("fixture");
 
-async function pedirCatalogo(signal: AbortSignal): Promise<unknown> {
-  if (fixture === "coste-texto") return (await import("./fixtures/catalogo-coste-texto.json")).default;
-  const respuesta = await fetch(API + "/catalogo", { signal });
-  if (!respuesta.ok) throw new Error("No pudimos cargar los héroes");
-  return respuesta.json();
+type Datos = Catalogo & { lugares: Map<number, string> };
+
+// Catálogo y lugares son independientes: se piden a la vez con Promise.all
+// (cargarEnParalelo) en vez de esperar uno para empezar el otro.
+async function pedirDatos(signal: AbortSignal): Promise<Datos> {
+  if (fixture === "coste-texto") {
+    const json = (await import("./fixtures/catalogo-coste-texto.json")).default;
+    return { ...validarCatalogo(json), lugares: new Map() };
+  }
+  const [catalogo, lugares] = await cargarEnParalelo<unknown, unknown>([API + "/catalogo", API + "/lugares"], signal);
+  const { results } = lugaresSchema.parse(lugares);
+  return { ...validarCatalogo(catalogo), lugares: new Map(results.map(({ id, nombre }) => [id, nombre])) };
 }
 
 export function App() {
-  const [catalogo, setCatalogo] = useState<EstadoCarga<Catalogo>>(cargando());
+  const [catalogo, setCatalogo] = useState<EstadoCarga<Datos>>(cargando());
   const [equipo, setEquipo] = useState<Heroe[]>([]);
   const onReclutar = (heroe: Heroe) => setEquipo(actual => reclutar(actual, heroe));
   const onRetirar = (id: number) => setEquipo(actual => retirar(actual, id));
@@ -34,16 +42,28 @@ export function App() {
   const [busqueda, setBusqueda] = useState("");
   const [verBriefing, setVerBriefing] = useState(false);
 
+  const peticion = useRef<AbortController | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
+    peticion.current = controller;
     setCatalogo(cargando());
-    pedirCatalogo(controller.signal)
-      .then(datos => setCatalogo(listo(validarCatalogo(datos))))
+    pedirDatos(controller.signal)
+      .then(datos => setCatalogo(listo(datos)))
       .catch((e: unknown) => {
-        if (!controller.signal.aborted) setCatalogo(conError(e instanceof Error ? e.message : String(e)));
+        // Una cancelación al desmontar o al reintentar no es un error que mostrar.
+        if (fueCancelada(e) || controller.signal.aborted) return;
+        setCatalogo(conError(e instanceof Error ? e.message : String(e)));
       });
+    // Limpieza: si el efecto se repite (Reintentar) o el componente se desmonta,
+    // la petición anterior se aborta y su respuesta ya no puede pisar el estado nuevo.
     return () => controller.abort();
   }, [intento]);
+
+  const cancelarCarga = () => {
+    peticion.current?.abort();
+    setCatalogo(conError("Carga cancelada. Puedes reintentar."));
+  };
 
   const visibles = catalogo.estado === "listo" ? filtrarHeroes(catalogo.datos.heroes, busqueda) : [];
   const mision = catalogo.estado === "listo" ? catalogo.datos.misiones[0] : undefined;
@@ -52,12 +72,13 @@ export function App() {
 
   return <main>
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
-    {catalogo.estado === "cargando" && <p role="status">Buscando héroes…</p>}
+    {catalogo.estado === "cargando" && <div><p role="status">Buscando héroes…</p><button type="button" onClick={cancelarCarga}>Cancelar carga</button></div>}
     {catalogo.estado === "error" && <div role="alert"><p>{catalogo.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div>}
     {catalogo.estado === "listo" && <>
       <section className="mision" aria-label="Misión activa">
         <p className="kicker">Misión activa</p>
         <h2>{etiqueta.nombre} · {etiqueta.presupuesto} créditos</h2>
+        {mision?.lugarId !== undefined && <p>Lugar: {catalogo.datos.lugares.get(mision.lugarId) ?? "desconocido"}</p>}
         <button type="button" onClick={() => setVerBriefing(v => !v)} aria-expanded={verBriefing}>{verBriefing ? "Ocultar briefing" : "Ver briefing"}</button>
         {verBriefing && mision && <Suspense fallback={<p role="status">Cargando briefing…</p>}><BriefingMision mision={mision} /></Suspense>}
       </section>
