@@ -1,6 +1,7 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { etiquetaMision } from "../../../packages/dominio/etiqueta";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
+import { leerFiltros, serializarFiltros } from "../../../packages/dominio/filtros";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
@@ -17,7 +18,14 @@ const API = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fl
 export function Central() {
   const { estado: catalogo, reintentar, cancelar } = useCatalogo(API);
   const { ids, despachar } = useEquipo();
-  const [busqueda, setBusqueda] = useState("");
+  // Estado de URL: los filtros se inicializan desde ?nombre=…&rol=… y se escriben de
+  // vuelta con replaceState, así el enlace se puede compartir y sobrevive a recargar.
+  const [busqueda, setBusqueda] = useState(() => leerFiltros(location.search).nombre);
+  const [rol, setRol] = useState(() => leerFiltros(location.search).rol);
+  const consulta = serializarFiltros(busqueda, rol);
+  useEffect(() => {
+    history.replaceState(null, "", `${location.pathname}?${consulta}`);
+  }, [consulta]);
   const [verBriefing, setVerBriefing] = useState(false);
 
   if (catalogo.estado === "cargando") {
@@ -28,7 +36,8 @@ export function Central() {
   }
 
   const { heroes, misiones, lugares } = catalogo.datos;
-  const visibles = filtrarHeroes(heroes, busqueda);
+  const roles = [...new Set(heroes.map(heroe => heroe.rol))].sort();
+  const visibles = filtrarHeroes(heroes, busqueda).filter(heroe => rol === "" || heroe.rol === rol);
   const mision = misiones[0];
   const etiqueta = etiquetaMision(mision);
   // Integrantes derivados: IDs del Context + datos del catálogo remoto.
@@ -47,6 +56,13 @@ export function Central() {
     <label className="buscador">Buscar por nombre
       <input type="search" value={busqueda} onChange={evento => setBusqueda(evento.target.value)} placeholder="Ej.: Bruma" />
     </label>
+    <label className="buscador">Rol
+      <select value={rol} onChange={evento => setRol(evento.target.value)}>
+        <option value="">Todos</option>
+        {roles.map(nombre => <option key={nombre} value={nombre}>{nombre}</option>)}
+      </select>
+    </label>
+    <p><a href={`${location.pathname}?${consulta}`}>Compartir filtros</a></p>
     <section className="equipo" aria-label="Tu equipo">
       <h3>Tu equipo · {equipo.length} de {MAXIMO_INTEGRANTES}</h3>
       <p role="status" className="seleccion">{equipo.length === 0 ? "Aún no has reclutado a nadie." : `${resumen.coste} créditos · ${resumen.potencia} de potencia · roles: ${resumen.roles.join(", ")}`}</p>
@@ -55,7 +71,7 @@ export function Central() {
       ))}</ul>
       {ids.length > 0 && <button type="button" onClick={() => despachar({ tipo: "vaciar" })}>Vaciar equipo</button>}
     </section>
-    {visibles.length === 0 && <p>Ningún héroe coincide con «{busqueda}».</p>}
+    {visibles.length === 0 && <p>Ningún héroe coincide con los filtros.</p>}
     <div className="catalogo">{visibles.map(heroe => (
       <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={({ id }) => despachar({ tipo: "añadir", id })} seleccionada={ids.includes(heroe.id)} />
     ))}</div>
