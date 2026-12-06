@@ -4,6 +4,7 @@ import { type EstadoCarga, cargando, conError, listo } from "../../../packages/d
 import { validarCatalogo } from "../../../packages/dominio/esquemas";
 import { filtrarHeroes } from "../../../packages/dominio/filtrar";
 import { resumirEquipo } from "../../../packages/dominio/resumir";
+import { reclutar, retirar, MAXIMO_INTEGRANTES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
 const API = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1";
@@ -21,7 +22,9 @@ async function pedirCatalogo(signal: AbortSignal): Promise<unknown> {
 
 export function App() {
   const [catalogo, setCatalogo] = useState<EstadoCarga<Heroe[]>>(cargando());
-  const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
+  const [equipo, setEquipo] = useState<Heroe[]>([]);
+  const onReclutar = (heroe: Heroe) => setEquipo(actual => reclutar(actual, heroe));
+  const onRetirar = (id: number) => setEquipo(actual => retirar(actual, id));
   const [intento, setIntento] = useState(0);
   const [busqueda, setBusqueda] = useState("");
 
@@ -37,7 +40,7 @@ export function App() {
   }, [intento]);
 
   const visibles = catalogo.estado === "listo" ? filtrarHeroes(catalogo.datos, busqueda) : [];
-  const resumen = resumirEquipo(visibles.slice(0, 3));
+  const resumen = resumirEquipo(equipo);
 
   return <main>
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
@@ -48,11 +51,16 @@ export function App() {
       <label className="buscador">Buscar por nombre
         <input type="search" value={busqueda} onChange={evento => setBusqueda(evento.target.value)} placeholder="Ej.: Bruma" />
       </label>
-      <p role="status" className="seleccion">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Aún no has reclutado a nadie."}</p>
-      <p className="resumen">Tres primeros visibles: {resumen.coste} créditos · {resumen.potencia} de potencia · roles: {resumen.roles.join(", ") || "ninguno"}</p>
+      <section className="equipo" aria-label="Tu equipo">
+        <h3>Tu equipo · {equipo.length} de {MAXIMO_INTEGRANTES}</h3>
+        <p role="status" className="seleccion">{equipo.length === 0 ? "Aún no has reclutado a nadie." : `${resumen.coste} créditos · ${resumen.potencia} de potencia · roles: ${resumen.roles.join(", ")}`}</p>
+        <ul>{equipo.map(integrante => (
+          <li key={integrante.id}>{integrante.nombre} <button type="button" onClick={() => onRetirar(integrante.id)}>Retirar</button></li>
+        ))}</ul>
+      </section>
       {visibles.length === 0 && <p>Ningún héroe coincide con «{busqueda}».</p>}
       <div className="catalogo">{visibles.map(heroe => (
-        <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={setSeleccionado} seleccionada={seleccionado?.id === heroe.id} />
+        <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={onReclutar} seleccionada={equipo.some(integrante => integrante.id === heroe.id)} />
       ))}</div>
     </>}
   </main>;
