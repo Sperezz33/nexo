@@ -16,6 +16,11 @@
   },
   "include": [
     "labs/vite/src",
-    "packages/dominio"
+    "packages/dominio",
+    "tests",
+    "vitest.config.ts"
+  ],
+  "exclude": [
+    "tests/e2e"
   ]
 }
