@@ -1,30 +1,46 @@
 import { useEffect, useState } from "react";
 import type { Heroe } from "../../../packages/dominio/tipos";
+import { type EstadoCarga, cargando, conError, listo } from "../../../packages/dominio/estado";
+import { validarCatalogo } from "../../../packages/dominio/esquemas";
 import { TarjetaHeroe } from "./TarjetaHeroe";
 
+const API = import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1";
+
+// Con ?fixture=coste-texto el laboratorio carga un catálogo con un coste escrito como
+// texto, para comprobar que la validación lo rechaza y la UI muestra el error.
+const fixture = new URLSearchParams(location.search).get("fixture");
+
+async function pedirCatalogo(signal: AbortSignal): Promise<unknown> {
+  if (fixture === "coste-texto") return (await import("./fixtures/catalogo-coste-texto.json")).default;
+  const respuesta = await fetch(API + "/catalogo", { signal });
+  if (!respuesta.ok) throw new Error("No pudimos cargar los héroes");
+  return respuesta.json();
+}
+
 export function App() {
-  const [heroes, setHeroes] = useState<Heroe[]>([]);
+  const [catalogo, setCatalogo] = useState<EstadoCarga<Heroe[]>>(cargando());
   const [seleccionado, setSeleccionado] = useState<Heroe | null>(null);
-  const [error, setError] = useState("");
-  const [cargando, setCargando] = useState(true);
   const [intento, setIntento] = useState(0);
+
   useEffect(() => {
     const controller = new AbortController();
-    setCargando(true);
-    setError("");
-    fetch((import.meta.env.VITE_API_URL || "https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v1") + "/catalogo", { signal: controller.signal })
-      .then(r => { if (!r.ok) throw new Error("No pudimos cargar los héroes"); return r.json(); })
-      .then(datos => { if (!Array.isArray(datos.heroes)) throw new Error("Catálogo inválido"); setHeroes(datos.heroes); })
-      .catch(e => { if (!controller.signal.aborted) setError(String(e)); })
-      .finally(() => { if (!controller.signal.aborted) setCargando(false); });
+    setCatalogo(cargando());
+    pedirCatalogo(controller.signal)
+      .then(datos => setCatalogo(listo(validarCatalogo(datos))))
+      .catch((e: unknown) => {
+        if (!controller.signal.aborted) setCatalogo(conError(e instanceof Error ? e.message : String(e)));
+      });
     return () => controller.abort();
   }, [intento]);
+
   return <main>
     <header><p>RETO 04 / MI LABORATORIO</p><h1>NEXO · Central de héroes</h1><p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p></header>
-    {cargando ? <p role="status">Buscando héroes…</p> : error ? <div role="alert"><p>{error}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div> : <>
-      <h2>{heroes.length} héroes disponibles</h2>
+    {catalogo.estado === "cargando" && <p role="status">Buscando héroes…</p>}
+    {catalogo.estado === "error" && <div role="alert"><p>{catalogo.mensaje}</p><button onClick={() => setIntento(n => n + 1)}>Reintentar</button></div>}
+    {catalogo.estado === "listo" && <>
+      <h2>{catalogo.datos.length} héroes disponibles</h2>
       <p role="status" className="seleccion">{seleccionado ? `Héroe seleccionado: ${seleccionado.nombre}` : "Aún no has reclutado a nadie."}</p>
-      <div className="catalogo">{heroes.map(heroe => (
+      <div className="catalogo">{catalogo.datos.map(heroe => (
         <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={setSeleccionado} seleccionada={seleccionado?.id === heroe.id} />
       ))}</div>
     </>}
