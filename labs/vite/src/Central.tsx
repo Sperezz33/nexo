@@ -5,6 +5,7 @@ import { leerFiltros, serializarFiltros } from "../../../packages/dominio/filtro
 import { resumirEquipo } from "../../../packages/dominio/resumir";
 import { MAXIMO_INTEGRANTES } from "../../../packages/dominio/reclutar";
 import { TarjetaHeroe } from "./TarjetaHeroe";
+import { EstadoCatalogo } from "./EstadoCatalogo";
 import { useCatalogo } from "./useCatalogo";
 import { useEquipo } from "./EquipoContext";
 
@@ -24,15 +25,22 @@ export function Central() {
   const [rol, setRol] = useState(() => leerFiltros(location.search).rol);
   const consulta = serializarFiltros(busqueda, rol);
   useEffect(() => {
-    history.replaceState(null, "", `${location.pathname}?${consulta}`);
+    // Conserva los demás parámetros (por ejemplo ?fixture) y solo reescribe los filtros.
+    const parametros = new URLSearchParams(location.search);
+    new URLSearchParams(consulta).forEach((valor, clave) => parametros.set(clave, valor));
+    history.replaceState(null, "", `${location.pathname}?${parametros}`);
   }, [consulta]);
   const [verBriefing, setVerBriefing] = useState(false);
 
+  const nada = () => {};
   if (catalogo.estado === "cargando") {
-    return <div><p role="status">Buscando héroes…</p><button type="button" onClick={cancelar}>Cancelar carga</button></div>;
+    return <div>
+      <EstadoCatalogo estado="cargando" heroes={[]} onReintentar={reintentar} onSeleccionar={nada} />
+      <button type="button" onClick={cancelar}>Cancelar carga</button>
+    </div>;
   }
   if (catalogo.estado === "error") {
-    return <div role="alert"><p>{catalogo.mensaje}</p><button type="button" onClick={reintentar}>Reintentar</button></div>;
+    return <EstadoCatalogo estado="error" heroes={[]} error={catalogo.mensaje} onReintentar={reintentar} onSeleccionar={nada} />;
   }
 
   const { heroes, misiones, lugares } = catalogo.datos;
@@ -71,7 +79,8 @@ export function Central() {
       ))}</ul>
       {ids.length > 0 && <button type="button" onClick={() => despachar({ tipo: "vaciar" })}>Vaciar equipo</button>}
     </section>
-    {visibles.length === 0 && <p>Ningún héroe coincide con los filtros.</p>}
+    <h3>Reclutar rápido</h3>
+    <EstadoCatalogo estado="listo" heroes={visibles} onReintentar={reintentar} onSeleccionar={id => despachar({ tipo: "añadir", id })} />
     <div className="catalogo">{visibles.map(heroe => (
       <TarjetaHeroe key={heroe.id} heroe={heroe} onReclutar={({ id }) => despachar({ tipo: "añadir", id })} seleccionada={ids.includes(heroe.id)} />
     ))}</div>
