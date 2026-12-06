@@ -1,26 +1,15 @@
 import { FiltrosCatalogo } from "../../components/FiltrosCatalogo";
-import { TarjetaHeroe } from "../../components/TarjetaHeroe";
-import { validarCatalogo } from "../../../../packages/dominio/esquemas";
-import { API_NEXO } from "../../lib/config";
+import { catalogoValidado } from "../../lib/catalogo";
 
-// Catálogo completo. Componente de servidor: carga los datos y pasa los héroes a un
-// componente cliente que filtra.
+// Catálogo completo. Componente de servidor: carga los datos con cache "no-store"
+// (HTML inicial ya trae los 18 héroes) y pasa los héroes a un componente cliente que filtra.
 export default async function Catalogo() {
-  const respuesta = await fetch(`${API_NEXO}/catalogo`, { cache: "no-store" });
-  if (!respuesta.ok) throw new Error(`Error ${respuesta.status} al cargar el catálogo`);
-  const { heroes } = validarCatalogo(await respuesta.json());
+  const { heroes } = await catalogoValidado();
   return (
     <main className="pagina">
       <p className="kicker">Arsenal de héroes</p>
       <h1>Catálogo</h1>
-      <FiltrosCatalogo />
-      <ul className="rejilla-heroes" aria-label="Héroes">
-        {heroes.map(heroe => (
-          <li key={heroe.id}>
-            <TarjetaHeroe heroe={heroe} />
-          </li>
-        ))}
-      </ul>
+      <FiltrosCatalogo heroes={heroes} />
     </main>
   );
 }
