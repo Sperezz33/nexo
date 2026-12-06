@@ -32,7 +32,7 @@ export default async function Formacion({ params }: Props) {
         <section aria-label="Héroes disponibles">
           <FiltrosCatalogo heroes={heroes} />
         </section>
-        <PanelEquipo misionId={misionId} />
+        <PanelEquipo mision={mision} heroes={heroes} />
       </div>
     </main>
   );
