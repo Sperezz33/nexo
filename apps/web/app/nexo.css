@@ -1,0 +1,67 @@
+/* Estilos mínimos de la app mientras llegan los tokens y módulos CSS (pasos 30 a 36). */
+.rejilla-heroes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+.tarjeta-heroe {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  border: 1px solid #c9d3cc;
+  border-radius: 8px;
+}
+.tarjeta-heroe.seleccionada {
+  outline: 3px solid #5b7d1f;
+}
+.tarjeta-heroe h3 a,
+.pagina main a,
+.pagina > a {
+  text-decoration: underline;
+}
+.retrato {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  background-repeat: no-repeat;
+}
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.25rem;
+  font-size: 0.8125rem;
+}
+.estadisticas dd {
+  font-weight: 700;
+}
+.expediente {
+  display: grid;
+  grid-template-columns: minmax(0, 260px) 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.campo {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0.75rem 0;
+}
+.campo input,
+.campo select {
+  padding: 0.5rem;
+  font: inherit;
+}
+.error-campo,
+[role="alert"] {
+  color: #b3261e;
+}
+button {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+@media (max-width: 700px) {
+  .expediente {
+    grid-template-columns: 1fr;
+  }
+}
