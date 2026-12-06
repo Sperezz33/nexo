@@ -14,5 +14,6 @@ export type Mision = {
   nombre: string;
   presupuesto: number;
   objetivo: number;
+  lugarId?: number;
   rolesRequeridos: string[];
 };
