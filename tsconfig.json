@@ -10,5 +10,12 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["labs/vite/src", "packages/dominio", "tests", "vitest.config.ts", "playwright.config.ts"]
+  "include": [
+    "labs/vite/src",
+    "packages/dominio",
+    "scripts",
+    "tests",
+    "vitest.config.ts",
+    "playwright.config.ts"
+  ]
 }
