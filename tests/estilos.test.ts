@@ -13,3 +13,22 @@ describe("tokens primitivos (paso 30)", () => {
     expect(css.match(/--nexo-fuente-\w+: "[^"]+", system-ui, sans-serif;/g)).toHaveLength(2);
   });
 });
+
+describe("tokens semánticos (paso 31)", () => {
+  const css = leer("semanticos.css");
+  const primitivos = leer("primitivos.css");
+
+  test("no escribe colores y cada var() apunta a un primitivo que existe", () => {
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgb|hsl/i);
+    for (const [, nombre] of css.matchAll(/var\((--nexo-[a-z0-9-]+)\)/g)) {
+      expect(primitivos, nombre).toContain(`${nombre}:`);
+    }
+  });
+
+  test("el tema de formación cambia acento, hover y foco a dorado", () => {
+    const tema = css.slice(css.indexOf(".tema-formacion"));
+    expect(tema).toContain("--color-acento: var(--nexo-oro-300);");
+    expect(tema).toContain("--color-acento-hover: var(--nexo-oro-200);");
+    expect(tema).toContain("--color-foco: var(--nexo-oro-200);");
+  });
+});
