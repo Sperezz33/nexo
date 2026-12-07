@@ -112,6 +112,9 @@ antes de la sustentación.
 - Prueba: tests/EstadoCatalogo.test.tsx
 - Se usa en: Carga, error, vacío y «Reclutar rápido»
 - Merge: `70423fc`
+- Tokens (pasos 30 y 31): los primitivos guardan los valores y los semánticos el uso. Los componentes
+  solo leen `--color-acento` y los demás semánticos, así que `.tema-formacion` redefine tres variables y
+  todo lo que hay dentro pasa a dorado sin duplicar estilos.
 - Qué aprendí:
 
 ## Paso 13 · Módulo 3 · Tooling y flujo de desarrollo
