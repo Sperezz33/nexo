@@ -1,15 +1,15 @@
 # Despliegue (paso 28)
 
-**Estado: pendiente de publicar.** Falta iniciar sesión en Vercel. Las filas marcadas como
-«pendiente» se completan después de publicar.
+Publicado en Vercel el 2026-12-06.
 
-| Dato                         | Valor     |
-| ---------------------------- | --------- |
-| URL de producción (HTTPS)    | pendiente |
-| Commit desplegado            | pendiente |
-| `comprobarPublicacion`       | pendiente |
-| Prueba de recorrido          | pendiente |
-| Login, CRUD y rutas directas | pendiente |
+| Dato                         | Valor                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| URL de producción (HTTPS)    | https://nexo-ten-omega.vercel.app                                         |
+| Commit del primer despliegue | `efee8eb` (cada push a `main` despliega de nuevo)                         |
+| `comprobarPublicacion`       | `{"lista":true,"frontend":200,"api":200}`                                 |
+| Rutas directas               | `/catalogo`, `/heroes/3` y `/formacion/1` cargan sin pasar por la portada |
+| Login y CRUD en producción   | pendiente (necesita una cuenta propia)                                    |
+| Prueba de recorrido          | pendiente                                                                 |
 
 Solo se publica `apps/web`. La API, la base de datos y la autenticación son de la docente.
 
@@ -26,33 +26,27 @@ Solo se publica `apps/web`. La API, la base de datos y la autenticación son de 
 
 El Install Command y el build se ensayaron en un clon limpio del repositorio y terminaron sin errores.
 
-## Publicar
+## Cómo se publica
 
-Opción A, desde el panel: **Add New → Project**, importar `Sperezz33/nexo` y aplicar la configuración
-anterior. Cada push a `main` despliega.
-
-Opción B, desde la terminal, en la raíz del repositorio:
-
-```sh
-npx vercel login
-npx vercel link
-npx vercel --prod
-```
+El proyecto `nexo` de Vercel está conectado a `Sperezz33/nexo`: cada push a `main` despliega a
+producción y cada rama genera una vista previa.
 
 ## Comprobar la publicación
 
 ```sh
-node scripts/verificar.ts https://URL-DE-VERCEL
+node scripts/verificar.ts https://nexo-ten-omega.vercel.app
 ```
 
 Debe imprimir `{"lista":true,"frontend":200,"api":200}`. Después, en una ventana privada: abrir y
 recargar `/heroes/3` y `/formacion/1`; iniciar sesión, crear un equipo, recargar, volver a entrar,
 editarlo y eliminarlo.
 
-## El despliegue depende del check `verificar`
+## El despliegue y el check `verificar`
 
-En **Settings → Git → Deployment Checks** se exige el check `verificar` del workflow Calidad antes de
-promover a producción. Si falla, sigue sirviéndose la versión anterior. Detalle en [`ci.md`](ci.md).
+`main` solo recibe merges verificados y el workflow Calidad corre en cada push (ver [`ci.md`](ci.md)).
+
+**Pendiente:** exigir el check en **Settings → Git → Deployment Checks**. Mientras no esté
+configurado, Vercel promueve un despliegue aunque el check falle.
 
 ## Rollback
 
