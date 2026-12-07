@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { estadisticas } from "../../../../../packages/dominio/resumir";
+import { estiloRetrato } from "../../../lib/retrato";
 import { heroeValidado } from "../../../lib/catalogo";
 
 type Props = {
@@ -32,11 +33,7 @@ export default async function ExpedienteHeroe({ params }: Props) {
             className="retrato"
             role="img"
             aria-label={`Retrato de ${heroe.nombre}`}
-            style={{
-              backgroundImage: `url(${arte.retrato})`,
-              backgroundSize: `${arte.columnas * 100}% ${arte.filas * 100}%`,
-              backgroundPosition: `${(arte.columna / (arte.columnas - 1)) * 100}% ${(arte.fila / (arte.filas - 1)) * 100}%`,
-            }}
+            style={estiloRetrato(arte)}
           />
         )}
         <div>

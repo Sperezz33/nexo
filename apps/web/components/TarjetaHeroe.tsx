@@ -3,6 +3,7 @@
 import type { Heroe } from "../../../packages/dominio/tipos";
 import { estadisticas } from "../../../packages/dominio/resumir";
 import { useEquipo } from "../context/equipo";
+import { estiloRetrato } from "../lib/retrato";
 import { EnlaceHeroe } from "./EnlaceHeroe";
 
 type Props = {
@@ -17,18 +18,7 @@ export function TarjetaHeroe({ heroe }: Props) {
   const { arte } = heroe;
   return (
     <article className={seleccionada ? "tarjeta-heroe seleccionada" : "tarjeta-heroe"}>
-      {arte && (
-        <div
-          className="retrato"
-          role="img"
-          aria-label={heroe.nombre}
-          style={{
-            backgroundImage: `url(${arte.retrato})`,
-            backgroundSize: `${arte.columnas * 100}% ${arte.filas * 100}%`,
-            backgroundPosition: `${(arte.columna / (arte.columnas - 1)) * 100}% ${(arte.fila / (arte.filas - 1)) * 100}%`,
-          }}
-        />
-      )}
+      {arte && <div className="retrato" role="img" aria-label={heroe.nombre} style={estiloRetrato(arte)} />}
       <small>{heroe.rol}</small>
       <h3>
         <EnlaceHeroe heroe={heroe} />
