@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type { Heroe, Mision } from "../../../packages/dominio/tipos";
 import { resumirEquipo, rolesFaltantes } from "../../../packages/dominio/resumir";
 import { useEquipo } from "../context/equipo";
+import { ImportarSeleccion } from "./ImportarSeleccion";
 import { useSesion } from "../context/sesion";
 import { equipoSchema, type DatosEquipo, type EntradaFormulario } from "../lib/formulario";
 import { asignarEquipo } from "../lib/consultas";
@@ -123,6 +124,7 @@ export function PanelEquipo({ mision, heroes }: Props) {
       </dl>
       {coste > mision.presupuesto && <p role="alert">El equipo supera el presupuesto.</p>}
 
+      <ImportarSeleccion idsValidos={heroes.map(heroe => heroe.id)} />
       <form onSubmit={handleSubmit(guardar)} noValidate>
         <fieldset aria-describedby={errorIntegrantes ? "error-integrantes" : undefined}>
           <legend>Puestos del escuadrón</legend>
