@@ -32,3 +32,14 @@ describe("tokens semánticos (paso 31)", () => {
     expect(tema).toContain("--color-foco: var(--nexo-oro-200);");
   });
 });
+
+describe("escalas (paso 32)", () => {
+  const css = leer("escalas.css");
+
+  test("cada tamaño en rem es múltiplo de la escala y los títulos usan clamp()", () => {
+    expect(css).toContain("--texto-sm: 0.8125rem;");
+    expect(css).toContain("--espacio-5: 1.5rem;");
+    expect(css).toMatch(/--texto-titulo: clamp\(1\.875rem, 3vw, 2\.625rem\);/);
+    expect(css).toMatch(/--texto-display: clamp\(3\.25rem, 6vw, 5\.25rem\);/);
+  });
+});
