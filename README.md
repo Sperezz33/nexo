@@ -2,6 +2,60 @@
 
 Base ejecutable del laboratorio Vite. Durante el taller construyes el frontend Next.js y consumes la API docente. La docente proporciona el backend, la autenticación del servidor y la base de datos; no debes implementarlos. Consulta /guias/nexo-api-estudiante.md para usar la API v2.
 
+## Entrega
+
+| Dato                           | Valor                                                            |
+| ------------------------------ | ---------------------------------------------------------------- |
+| Aplicación en Vercel           | pendiente de publicar ([docs/despliegue.md](docs/despliegue.md)) |
+| Repositorio                    | https://github.com/Sperezz33/nexo                                |
+| Commit de entrega (pasos 1–29) | `c34678b`                                                        |
+
+Los commits posteriores a `c34678b` en la rama del paso 29 solo cambian este README.
+
+### Matriz de las 29 evidencias
+
+Detalle en [docs/evidencias.md](docs/evidencias.md).
+
+| Paso | Archivo                               | Símbolo                               | Prueba                                                                             |
+| ---: | ------------------------------------- | ------------------------------------- | ---------------------------------------------------------------------------------- |
+|    1 | `docs/instalacion.md`                 | `Instalación reproducible con npm ci` | npm ci en un clon limpio; la CI lo repite en cada push                             |
+|    2 | `labs/vite/src/TarjetaHeroe.tsx`      | `TarjetaHeroe`                        | npm run build y revisión en el navegador: el catálogo muestra las tarjetas         |
+|    3 | `packages/dominio/estado.ts`          | `EstadoCarga`                         | npm run typecheck; fixture coste-texto muestra «Catálogo inválido» en el navegador |
+|    4 | `packages/dominio/filtrar.ts`         | `filtrarHeroes`                       | Revisión en el navegador: «BRUMA» deja solo a Bruma y vacío muestra los 18         |
+|    5 | `packages/dominio/resumir.ts`         | `resumirEquipo`                       | npm run typecheck y revisión en el navegador del resumen del equipo                |
+|    6 | `packages/dominio/reclutar.ts`        | `reclutar`                            | tests/reclutar.test.ts                                                             |
+|    7 | `packages/dominio/etiqueta.ts`        | `etiquetaMision`                      | npm run typecheck y revisión en el navegador del briefing                          |
+|    8 | `packages/dominio/cargar.ts`          | `cargarEnParalelo`                    | Revisión en el navegador: cargar, cancelar y reintentar                            |
+|    9 | `labs/vite/src/useCatalogo.ts`        | `useCatalogo`                         | Revisión en el navegador: ocultar el catálogo cancela la petición                  |
+|   10 | `packages/dominio/equipoReducer.ts`   | `equipoReducer`                       | tests/equipoReducer.test.ts                                                        |
+|   11 | `packages/dominio/filtros.ts`         | `serializarFiltros`                   | Revisión en el navegador: «Compartir filtros» abre la misma vista                  |
+|   12 | `labs/vite/src/EstadoCatalogo.tsx`    | `EstadoCatalogo`                      | tests/EstadoCatalogo.test.tsx                                                      |
+|   13 | `package.json`                        | `scripts`                             | npm run lint, typecheck, test, build y format:check                                |
+|   14 | `tests/equipo.contrato.ts`            | `probarReducer`                       | tests/equipo.test.ts                                                               |
+|   15 | `apps/web/components/EnlaceHeroe.tsx` | `rutaHeroe`                           | npm run build en apps/web; recarga directa de /heroes/3 y /heroes/999              |
+|   16 | `apps/web/lib/catalogoServidor.ts`    | `cargarCatalogoServidor`              | curl de /catalogo trae los héroes en el HTML; npm run build marca las rutas        |
+|   17 | `apps/web/lib/servicios.ts`           | `obtenerHeroes`                       | Peticiones a la API v2: página 1, 404 y 401                                        |
+|   18 | `apps/web/lib/operaciones.ts`         | `listarEquipos`                       | Revisión en el navegador contra una API simulada local; falta con la API real      |
+|   19 | `apps/web/lib/autenticacion.ts`       | `iniciarSesion`                       | Revisión en el navegador contra una API simulada local; falta con la API real      |
+|   20 | `apps/web/lib/formulario.ts`          | `leerFormulario`                      | tests/formulario.test.ts                                                           |
+|   21 | `apps/web/lib/respuestaEquipo.ts`     | `interpretarEquipo`                   | tests/respuestaEquipo.test.ts                                                      |
+|   22 | `apps/web/lib/consultas.ts`           | `consultarMision`                     | npm run build en apps/web y comprobador del paso 22                                |
+|   23 | `labs/signals/src/presupuesto.ts`     | `crearPresupuesto`                    | npm run build en labs/signals (CI) y comprobador del paso 23                       |
+|   24 | `wasm/potencia.wat`                   | `media`                               | tests/potenciaWasm.test.ts                                                         |
+|   25 | `apps/web/lib/cacheCatalogo.ts`       | `crearCacheCatalogo`                  | tests/cacheCatalogo.test.ts                                                        |
+|   26 | `packages/dominio/normalizarIds.ts`   | `normalizarIds`                       | tests/normalizarIds.test.ts                                                        |
+|   27 | `.github/workflows/ci.yml`            | `verificar`                           | Corrida roja 47721776777 y verde 47721998782; docs/ci.md                           |
+|   28 | `scripts/comprobarPublicacion.ts`     | `comprobarPublicacion`                | tests/comprobarPublicacion.test.ts                                                 |
+|   29 | `packages/dominio/revisarEntrega.ts`  | `revisarEntrega`                      | tests/revisarEntrega.test.ts y tests/evidencias.test.ts                            |
+
+### Antes de entregar falta
+
+- Publicar en Vercel, ensayar el rollback y anotar la URL aquí.
+- Probar login, equipos y asignaciones con la API real y una cuenta propia.
+- Ejecutar la prueba de recorrido (`tests/e2e/recorrido.spec.ts`).
+- Pedir a otra persona que siga este README desde cero, registrar su comentario y una mejora.
+- Ensayar la defensa de cinco minutos.
+
 ## Inicio
 
 Usa Node 22.12 o superior. Abre esta carpeta en VS Code y ejecuta en su terminal:
