@@ -1,0 +1,57 @@
+name: Calidad
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Instalar Node 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/web/package-lock.json
+            labs/signals/package-lock.json
+
+      # Raíz: laboratorio Vite, dominio compartido y pruebas. Cada comando es un step:
+      # si uno falla, el job se detiene y los siguientes no se ejecutan.
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test -- --run
+      - run: npm run build
+
+      # App Next.js (la que se publica en Vercel).
+      - name: Instalar apps/web
+        run: npm ci
+        working-directory: apps/web
+      - name: Lint de apps/web
+        run: npm run lint
+        working-directory: apps/web
+      - name: Build de apps/web
+        run: npm run build
+        working-directory: apps/web
+        env:
+          NEXT_PUBLIC_NEXO_API: https://frontend-ucaldas-yanethm.fly.dev/api/nexo/v2
+
+      # Laboratorio de signals.
+      - name: Instalar labs/signals
+        run: npm ci
+        working-directory: labs/signals
+      - name: Lint de labs/signals
+        run: npm run lint
+        working-directory: labs/signals
+      - name: Build de labs/signals
+        run: npm run build
+        working-directory: labs/signals
