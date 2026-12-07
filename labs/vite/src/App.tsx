@@ -6,7 +6,7 @@ import { useEquipo } from "./useEquipo";
 function ResumenOculto() {
   const { ids } = useEquipo();
   return (
-    <p>
+    <p className="superficie">
       Catálogo oculto. Tu equipo tiene {ids.length} {ids.length === 1 ? "héroe" : "héroes"}.
     </p>
   );
@@ -20,12 +20,17 @@ export function App() {
   return (
     <EquipoProveedor>
       <main>
-        <header>
-          <p>RETO 04 / MI LABORATORIO</p>
+        <header className="superficie">
+          <p className="kicker">RETO 04 / MI LABORATORIO</p>
           <h1>NEXO · Central de héroes</h1>
           <p>Tu central empieza aquí. Completa cada paso y mira cómo crece.</p>
           {/* Desmontar Central durante una carga lenta aborta su petición (ver Network). */}
-          <button type="button" onClick={() => setMostrarCatalogo(v => !v)} aria-pressed={!mostrarCatalogo}>
+          <button
+            type="button"
+            className="boton-primario"
+            onClick={() => setMostrarCatalogo(v => !v)}
+            aria-pressed={!mostrarCatalogo}
+          >
             {mostrarCatalogo ? "Ocultar catálogo" : "Mostrar catálogo"}
           </button>
         </header>
