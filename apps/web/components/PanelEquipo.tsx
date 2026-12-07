@@ -9,6 +9,7 @@ import { resumirEquipo, rolesFaltantes } from "../../../packages/dominio/resumir
 import { useEquipo } from "../context/equipo";
 import { useSesion } from "../context/sesion";
 import { equipoSchema, type DatosEquipo, type EntradaFormulario } from "../lib/formulario";
+import { interpretarEquipo } from "../lib/respuestaEquipo";
 import { crearEquipo } from "../lib/servicios";
 import { Pendiente } from "./Pendiente";
 
@@ -51,8 +52,18 @@ export function PanelEquipo({ mision, heroes }: Props) {
     if (!sesion) return;
     setGuardado(null);
     try {
-      const creado = (await crearEquipo(sesion.token, datos)) as { nombre?: unknown };
-      setGuardado(typeof creado?.nombre === "string" ? creado.nombre : datos.nombre);
+      // Paso 21: la respuesta se valida antes de renderizarla. Un fallo de formato no es
+      // un rechazo HTTP ni de red: el equipo pudo guardarse, pero no se puede mostrar.
+      const resultado = interpretarEquipo(await crearEquipo(sesion.token, datos));
+      if (!resultado.ok) {
+        setError("root.servidor", {
+          message: `${resultado.error}: la API respondió con un formato inesperado.`,
+        });
+        return;
+      }
+      setGuardado(
+        `${resultado.equipo.nombre} (ID ${resultado.equipo.id}, potencia ${resultado.equipo.potencia})`,
+      );
     } catch (error) {
       const status = (error as { status?: number }).status;
       if (status === 401) limpiarSesion();
@@ -150,7 +161,7 @@ export function PanelEquipo({ mision, heroes }: Props) {
           </p>
         )}
       </form>
-      <Pendiente pasos={[21, 22]} titulo="Asignar a la misión">
+      <Pendiente pasos={[22]} titulo="Asignar a la misión">
         Valida la respuesta con interpretarEquipo (paso 21) y asigna el equipo a la misión con asignarEquipo
         por GraphQL (paso 22) o con crearAsignacion.
       </Pendiente>
