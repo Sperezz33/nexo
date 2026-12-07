@@ -1,20 +1,21 @@
-/* Estilos mínimos de la app mientras llegan los tokens y módulos CSS (pasos 30 a 36). */
+/* Maquetación de la app sobre los tokens de packages/estilos. */
 .rejilla-heroes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 1.25rem;
   margin-top: 1.5rem;
+  padding: 0;
   list-style: none;
 }
 .tarjeta-heroe {
   display: grid;
   gap: 0.4rem;
   padding: 1rem;
-  border: 1px solid #c9d3cc;
+  border: 1px solid var(--color-borde);
   border-radius: 8px;
 }
 .tarjeta-heroe.seleccionada {
-  outline: 3px solid #5b7d1f;
+  outline: 3px solid var(--color-acento);
 }
 .tarjeta-heroe h3 a,
 .pagina main a,
@@ -53,7 +54,7 @@
 }
 .error-campo,
 [role="alert"] {
-  color: #b3261e;
+  color: var(--color-texto-peligro);
 }
 button {
   font: inherit;
@@ -83,11 +84,12 @@ button {
   display: grid;
   gap: 1rem;
   margin: 1rem 0;
+  padding: 0;
   list-style: none;
 }
 .lista-equipos > li {
   padding: 1rem;
-  border: 1px solid #c9d3cc;
+  border: 1px solid var(--color-borde);
   border-radius: 8px;
 }
 .fila-formulario {
@@ -105,13 +107,39 @@ button {
 fieldset {
   margin: 1rem 0;
   padding: 0.75rem;
-  border: 1px solid #c9d3cc;
+  border: 1px solid var(--color-borde);
 }
 dialog {
   margin: auto;
   padding: 1.5rem;
-  border-radius: 8px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie-elevada);
+  color: var(--color-texto);
 }
 dialog::backdrop {
-  background: rgb(0 0 0 / 0.5);
+  background: rgb(0 0 0 / 0.6);
+}
+a {
+  color: inherit;
+}
+input,
+select,
+textarea {
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-md);
+  background: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  padding: var(--espacio-2);
+}
+button:not(.boton-primario) {
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-sm);
+  background: transparent;
+  color: var(--color-texto);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
