@@ -4,13 +4,13 @@ Base ejecutable del laboratorio Vite. Durante el taller construyes el frontend N
 
 ## Entrega
 
-| Dato                           | Valor                                                            |
-| ------------------------------ | ---------------------------------------------------------------- |
-| Aplicación en Vercel           | pendiente de publicar ([docs/despliegue.md](docs/despliegue.md)) |
-| Repositorio                    | https://github.com/Sperezz33/nexo                                |
-| Commit de entrega (pasos 1–29) | `c34678b`                                                        |
+| Dato                           | Valor                                                             |
+| ------------------------------ | ----------------------------------------------------------------- |
+| Aplicación en Vercel           | https://nexo-ten-omega.vercel.app ([detalle](docs/despliegue.md)) |
+| Repositorio                    | https://github.com/Sperezz33/nexo                                 |
+| Commit de entrega (pasos 1–29) | `c34678b`                                                         |
 
-Los commits posteriores a `c34678b` en la rama del paso 29 solo cambian este README.
+Los commits posteriores a `c34678b` no cambian el código de la aplicación: solo documentación y configuración.
 
 ### Matriz de las 29 evidencias
 
@@ -50,7 +50,7 @@ Detalle en [docs/evidencias.md](docs/evidencias.md).
 
 ### Antes de entregar falta
 
-- Publicar en Vercel, ensayar el rollback y anotar la URL aquí.
+- Exigir el check `verificar` en los Deployment Checks de Vercel.
 - Probar login, equipos y asignaciones con la API real y una cuenta propia.
 - Ejecutar la prueba de recorrido (`tests/e2e/recorrido.spec.ts`).
 - Pedir a otra persona que siga este README desde cero, registrar su comentario y una mejora.

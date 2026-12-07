@@ -254,7 +254,7 @@ antes de la sustentación.
 - Archivo: `scripts/comprobarPublicacion.ts`
 - Símbolo: `comprobarPublicacion`
 - Prueba: tests/comprobarPublicacion.test.ts
-- Se usa en: scripts/verificar.ts; docs/despliegue.md (publicación pendiente)
+- Se usa en: scripts/verificar.ts; docs/despliegue.md (https://nexo-ten-omega.vercel.app)
 - Merge: `7c24998`
 - Qué aprendí:
 
