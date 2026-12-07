@@ -1,4 +1,5 @@
 import { FiltrosCatalogo } from "../../components/FiltrosCatalogo";
+import { BotonActualizar } from "../../components/BotonActualizar";
 import { todosLosHeroes } from "../../lib/catalogo";
 
 // Se renderiza en cada solicitud: el HTML inicial trae los héroes frescos de la API.
@@ -12,6 +13,7 @@ export default async function Catalogo() {
     <main className="pagina">
       <p className="kicker">Arsenal de héroes</p>
       <h1>Catálogo</h1>
+      <BotonActualizar />
       <FiltrosCatalogo heroes={heroes} />
     </main>
   );

@@ -5,6 +5,11 @@ import type { NextConfig } from "next";
 // compartidos de packages/dominio y packages/estilos.
 const nextConfig: NextConfig = {
   turbopack: { root: path.join(__dirname, "../..") },
+  // Paso 25: solo se optimizan las imágenes de la API docente.
+  images: {
+    remotePatterns: [new URL("https://frontend-ucaldas-yanethm.fly.dev/imagenes/nexo/**")],
+    formats: ["image/avif", "image/webp"],
+  },
 };
 
 export default nextConfig;
