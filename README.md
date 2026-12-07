@@ -50,7 +50,6 @@ Detalle en [docs/evidencias.md](docs/evidencias.md).
 
 ### Antes de entregar falta
 
-- Exigir el check `verificar` en los Deployment Checks de Vercel.
 - Probar login, equipos y asignaciones con la API real y una cuenta propia.
 - Ejecutar la prueba de recorrido (`tests/e2e/recorrido.spec.ts`).
 - Pedir a otra persona que siga este README desde cero, registrar su comentario y una mejora.
