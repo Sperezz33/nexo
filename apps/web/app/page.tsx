@@ -29,7 +29,7 @@ export default async function Campana() {
           {misiones.map(mision => {
             const { nombre, presupuesto } = etiquetaMision(mision);
             return (
-              <li key={mision.id} className="tarjeta-heroe">
+              <li key={mision.id} className="tarjeta-mision superficie">
                 <h3>{nombre}</h3>
                 <p>
                   Presupuesto: {presupuesto} créditos · Objetivo: {mision.objetivo} de potencia

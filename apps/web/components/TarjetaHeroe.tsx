@@ -5,6 +5,7 @@ import { estadisticas } from "../../../packages/dominio/resumir";
 import { useEquipo } from "../context/equipo";
 import { estiloRetrato } from "../lib/retrato";
 import { EnlaceHeroe } from "./EnlaceHeroe";
+import styles from "./TarjetaHeroe.module.css";
 
 type Props = {
   heroe: Heroe;
@@ -17,28 +18,31 @@ export function TarjetaHeroe({ heroe }: Props) {
   const seleccionada = ids.includes(heroe.id);
   const { arte } = heroe;
   return (
-    <article className={seleccionada ? "tarjeta-heroe seleccionada" : "tarjeta-heroe"}>
+    <article className={`${styles.tarjeta} ${seleccionada ? styles.seleccionada : ""}`}>
       {arte && <div className="retrato" role="img" aria-label={heroe.nombre} style={estiloRetrato(arte)} />}
-      <small>{heroe.rol}</small>
-      <h3>
-        <EnlaceHeroe heroe={heroe} />
-      </h3>
-      <p>{heroe.coste} créditos</p>
-      <dl className="estadisticas">
-        {estadisticas(heroe).map(([nombre, valor]) => (
-          <div key={nombre}>
-            <dt>{nombre}</dt>
-            <dd>{valor}</dd>
-          </div>
-        ))}
-      </dl>
-      <button
-        type="button"
-        aria-pressed={seleccionada}
-        onClick={() => despachar({ tipo: "añadir", id: heroe.id })}
-      >
-        Reclutar
-      </button>
+      <div className={styles.cuerpo}>
+        <small className={styles.rol}>{heroe.rol}</small>
+        <h3 className={styles.nombre}>
+          <EnlaceHeroe heroe={heroe} />
+        </h3>
+        <p>{heroe.coste} créditos</p>
+        <dl className="estadisticas">
+          {estadisticas(heroe).map(([nombre, valor]) => (
+            <div key={nombre}>
+              <dt>{nombre}</dt>
+              <dd>{valor}</dd>
+            </div>
+          ))}
+        </dl>
+        <button
+          type="button"
+          className="boton-primario"
+          aria-pressed={seleccionada}
+          onClick={() => despachar({ tipo: "añadir", id: heroe.id })}
+        >
+          Reclutar
+        </button>
+      </div>
     </article>
   );
 }
