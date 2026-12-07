@@ -277,3 +277,15 @@ antes de la sustentación.
 - Decisión: `--color-borde` (#304243 sobre #0c181a) da 1.71:1. Sirve para separar bloques, pero no basta para
   reconocer el límite de un control, que pide 3:1 (WCAG 1.4.11). Por eso los campos usan
   `--color-borde-fuerte` (#6d897a), que da 4.74:1 sobre el fondo y 4.21:1 sobre la superficie.
+
+## Sistema de diseño · La app junto a la referencia
+
+Pasos 30 a 36: `packages/estilos` (primitivos, escalas, semánticos, base y contraste), importado por el
+laboratorio Vite y por `apps/web`. Pruebas: `tests/estilos.test.ts` y `tests/contraste.test.ts`.
+
+| Mi app                              | Referencia NEXO                                |
+| ----------------------------------- | ---------------------------------------------- |
+| ![Mi app](capturas/campana-app.jpg) | ![Referencia](capturas/campana-referencia.jpg) |
+
+Coinciden el fondo, la tipografía (DM Sans y Space Grotesk) y el botón primario. No coinciden la
+composición ni la imagen de portada, que en mi app sigue pendiente.
