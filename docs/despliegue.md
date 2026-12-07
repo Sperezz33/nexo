@@ -41,12 +41,11 @@ Debe imprimir `{"lista":true,"frontend":200,"api":200}`. Después, en una ventan
 recargar `/heroes/3` y `/formacion/1`; iniciar sesión, crear un equipo, recargar, volver a entrar,
 editarlo y eliminarlo.
 
-## El despliegue y el check `verificar`
+## El despliegue depende del check `verificar`
 
-`main` solo recibe merges verificados y el workflow Calidad corre en cada push (ver [`ci.md`](ci.md)).
-
-**Pendiente:** exigir el check en **Settings → Git → Deployment Checks**. Mientras no esté
-configurado, Vercel promueve un despliegue aunque el check falle.
+En **Settings → Build and Deployment → Deployment Checks** está exigido el check `verificar` de GitHub
+para producción. Cada push a `main` se construye, pero solo se promueve cuando el workflow Calidad
+termina en verde; si falla, sigue sirviéndose la versión anterior. Detalle en [`ci.md`](ci.md).
 
 ## Rollback
 

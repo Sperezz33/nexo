@@ -24,8 +24,8 @@ commit siguiente, que vuelve a dejar la rama en verde.
 ## El despliegue depende de los checks
 
 - `main` solo recibe cambios por merge de ramas cuyo último commit tiene el check **Calidad / verificar** en verde.
-- Vercel despliega `apps/web` desde `main`. Para que un commit rojo no llegue a producción, en Vercel
-  (Settings → Git → _Deployment Checks_) se exige el check `verificar` antes de promover el despliegue
-  a producción. Si el check falla, el despliegue queda sin promover y sigue sirviéndose el anterior.
+- Vercel despliega `apps/web` desde `main`. En Settings → Build and Deployment → _Deployment Checks_ está
+  exigido el check `verificar` antes de promover a producción. Si falla, el despliegue queda sin promover y
+  sigue sirviéndose el anterior.
 - La protección de rama de `main` puede exigir el mismo check (_Require status checks to pass_), así un
   PR rojo no se puede fusionar.
