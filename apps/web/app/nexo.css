@@ -138,3 +138,8 @@ button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
+a.boton-primario,
+.pagina main a.boton-primario {
+  display: inline-block;
+  text-decoration: none;
+}
