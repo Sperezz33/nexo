@@ -43,3 +43,13 @@ describe("escalas (paso 32)", () => {
     expect(css).toMatch(/--texto-display: clamp\(3\.25rem, 6vw, 5\.25rem\);/);
   });
 });
+
+describe("estilos base (paso 33)", () => {
+  const css = leer("base.css");
+
+  test("no escribe colores a mano y respeta el movimiento reducido", () => {
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgb|hsl/i);
+    expect(css).toContain("outline: 2px solid var(--color-foco);");
+    expect(css).toContain("@media (prefers-reduced-motion: reduce)");
+  });
+});

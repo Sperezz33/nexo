@@ -1,30 +1,13 @@
-* {
-  box-sizing: border-box;
-}
-body {
-  margin: 0;
-  background: #0c181a;
-  color: #eef5ec;
-  font: 16px/1.6 system-ui;
-}
 main {
   max-width: 1100px;
   margin: auto;
   padding: 40px 24px;
 }
 header {
-  padding: 40px 0 60px;
-  border-bottom: 1px solid #415755;
-}
-header > p:first-child {
-  color: #c9ee85;
-  letter-spacing: 0.15em;
-  font-size: 12px;
+  padding: var(--espacio-7) var(--espacio-5);
 }
 h1 {
-  font-size: clamp(48px, 10vw, 90px);
-  line-height: 1;
-  margin: 24px 0;
+  margin: var(--espacio-5) 0;
 }
 h2 {
   margin-top: 40px;
@@ -35,8 +18,8 @@ h2 {
   gap: 20px;
 }
 article {
-  background: #172c2e;
-  border-radius: 12px;
+  background: var(--color-superficie);
+  border-radius: var(--radio-lg);
   overflow: hidden;
   transition: transform 0.2s;
 }
@@ -51,45 +34,42 @@ article:hover {
   padding: 20px;
 }
 h3 {
-  font-size: 25px;
+  font-size: var(--texto-lg);
   margin: 8px 0;
 }
 small {
-  color: #c9ee85;
+  color: var(--color-acento);
 }
 button {
-  padding: 12px 20px;
-  background: #c9ee85;
+  padding: var(--espacio-3) var(--espacio-5);
+  background: var(--color-acento);
+  color: var(--color-sobre-acento);
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radio-sm);
   font: inherit;
   cursor: pointer;
 }
-button:focus-visible {
-  outline: 3px solid white;
-  outline-offset: 4px;
-}
 article.seleccionada {
-  outline: 2px solid #c9ee85;
+  outline: 2px solid var(--color-acento);
 }
 .ficha button {
   margin-top: 8px;
 }
 .seleccion {
-  color: #c9ee85;
+  color: var(--color-acento);
 }
 .estadisticas {
   display: flex;
   gap: 12px;
   margin: 8px 0;
-  font-size: 13px;
+  font-size: var(--texto-sm);
 }
 .estadisticas div {
   display: flex;
   flex-direction: column;
 }
 .estadisticas dt {
-  color: #9fb3ad;
+  color: var(--color-texto-tenue);
   text-transform: capitalize;
 }
 .estadisticas dd {
@@ -97,7 +77,7 @@ article.seleccionada {
   font-weight: 600;
 }
 a {
-  color: #c9ee85;
+  color: var(--color-acento);
 }
 .buscador {
   display: flex;
@@ -109,9 +89,9 @@ a {
 .buscador input,
 .buscador select {
   padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid #415755;
-  background: #172c2e;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--color-borde);
+  background: var(--color-superficie);
   color: inherit;
   font: inherit;
 }
@@ -126,8 +106,8 @@ a {
 .equipo {
   margin: 16px 0;
   padding: 16px 20px;
-  border: 1px solid #415755;
-  border-radius: 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
 }
 .equipo h3 {
   margin: 0 0 8px;
@@ -144,9 +124,9 @@ a {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: #172c2e;
+  background: var(--color-superficie);
   padding: 4px 4px 4px 12px;
-  border-radius: 6px;
+  border-radius: var(--radio-sm);
 }
 .equipo li button {
   padding: 6px 10px;
@@ -154,17 +134,13 @@ a {
 .mision {
   margin: 24px 0;
   padding: 20px;
-  border-radius: 12px;
-  background: #172c2e;
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
 }
 .mision h2 {
   margin: 4px 0 12px;
 }
 .kicker {
-  color: #c9ee85;
-  letter-spacing: 0.15em;
-  font-size: 12px;
-  text-transform: uppercase;
   margin: 0;
 }
 .briefing {
@@ -174,8 +150,8 @@ a {
   margin: 16px 0 0;
 }
 .briefing dt {
-  color: #9fb3ad;
-  font-size: 13px;
+  color: var(--color-texto-tenue);
+  font-size: var(--texto-sm);
 }
 .briefing dd {
   margin: 0;
@@ -191,10 +167,10 @@ a {
 }
 .lista-rapida button {
   padding: 8px 12px;
-  background: #172c2e;
+  background: var(--color-superficie);
   color: inherit;
-  border: 1px solid #415755;
+  border: 1px solid var(--color-borde);
 }
 .lista-rapida button:hover {
-  border-color: #c9ee85;
+  border-color: var(--color-acento);
 }
