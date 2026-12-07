@@ -50,11 +50,13 @@ configurado, Vercel promueve un despliegue aunque el check falle.
 
 ## Rollback
 
-En **Deployments**, elegir la versión anterior que funcionaba → **Promote to Production** (o
-**Instant Rollback**).
+En **Deployments**, elegir la versión anterior que funcionaba → **Instant Rollback**. Desde la
+terminal: `npx vercel rollback <url-del-despliegue>`, y para volver a la versión nueva
+`npx vercel promote <url-del-despliegue>`.
 
-Ensayo: **pendiente** (necesita dos despliegues publicados).
+Ensayo del 2026-12-06, con la URL de producción comprobada después de cada cambio:
 
-| Fecha     | Commit al que se volvió | Cuánto tardó |
-| --------- | ----------------------- | ------------ |
-| pendiente | pendiente               | pendiente    |
+| Acción                   | Commit que quedó en producción | Cuánto tardó | `comprobarPublicacion` |
+| ------------------------ | ------------------------------ | ------------ | ---------------------- |
+| Rollback desde `bf905e2` | `efee8eb`                      | 7 s          | `lista: true`          |
+| Promote para restaurar   | `bf905e2`                      | 6 s          | `lista: true`          |
