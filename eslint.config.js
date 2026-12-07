@@ -5,9 +5,19 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 // Lint del laboratorio Vite, el dominio compartido y las pruebas.
-// apps/web trae su propia configuración de Next.js; plantillas/ es solo un esqueleto.
+// apps/web (Next.js) y labs/signals (oxlint) traen su propio lint; plantillas/ es solo un esqueleto.
 export default tseslint.config(
-  { ignores: ["dist", "node_modules", "apps", "plantillas", "playwright-report", "test-results"] },
+  {
+    ignores: [
+      "dist",
+      "node_modules",
+      "apps",
+      "labs/signals",
+      "plantillas",
+      "playwright-report",
+      "test-results",
+    ],
+  },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
