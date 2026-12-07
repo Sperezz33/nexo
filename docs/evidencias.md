@@ -1,206 +1,268 @@
 # Evidencias de NEXO
 
-Cada tema necesita implementación y prueba. Este archivo no es una calificación.
+Cada paso tiene archivo, símbolo y prueba. `tests/evidencias.test.ts` lee este índice, lo revisa con
+`revisarEntrega` y comprueba que cada archivo exista. Este archivo no es una calificación.
 
-## Módulo 3 · Gestores de paquetes
+Las pruebas marcadas como revisión en el navegador son manuales. «Qué aprendí» lo escribe el estudiante
+antes de la sustentación.
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 1 · Módulo 3 · Gestores de paquetes
 
-## Módulo 4 · Primer proyecto React y Vite
+- Archivo: `docs/instalacion.md`
+- Símbolo: `Instalación reproducible con npm ci`
+- Prueba: npm ci en un clon limpio; la CI lo repite en cada push
+- Se usa en: package-lock.json como único lockfile
+- Merge: `21a4f4c`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 2 · Módulo 4 · Primer proyecto React y Vite
 
-## Módulo 3 · TypeScript profundizado
+- Archivo: `labs/vite/src/TarjetaHeroe.tsx`
+- Símbolo: `TarjetaHeroe`
+- Prueba: npm run build y revisión en el navegador: el catálogo muestra las tarjetas
+- Se usa en: Catálogo del laboratorio Vite
+- Merge: `045f257`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 3 · Módulo 3 · TypeScript profundizado
 
-## Módulo 3 · Funciones flecha y anónimas
+- Archivo: `packages/dominio/estado.ts`
+- Símbolo: `EstadoCarga`
+- Prueba: npm run typecheck; fixture coste-texto muestra «Catálogo inválido» en el navegador
+- Se usa en: Carga del catálogo, con esquemas Zod en packages/dominio/esquemas.ts
+- Merge: `9da8d18`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 4 · Módulo 3 · Funciones flecha y anónimas
 
-## Módulo 3 · Recorrer arrays y objetos
+- Archivo: `packages/dominio/filtrar.ts`
+- Símbolo: `filtrarHeroes`
+- Prueba: Revisión en el navegador: «BRUMA» deja solo a Bruma y vacío muestra los 18
+- Se usa en: Buscador de labs/vite/src/Central.tsx
+- Merge: `3fd5027`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 5 · Módulo 3 · Recorrer arrays y objetos
 
-## Módulo 3 · Spread y rest
+- Archivo: `packages/dominio/resumir.ts`
+- Símbolo: `resumirEquipo`
+- Prueba: npm run typecheck y revisión en el navegador del resumen del equipo
+- Se usa en: Ficha y resumen del laboratorio
+- Merge: `c192a56`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 6 · Módulo 3 · Spread y rest
 
-## Módulo 3 · JavaScript moderno
+- Archivo: `packages/dominio/reclutar.ts`
+- Símbolo: `reclutar`
+- Prueba: tests/reclutar.test.ts
+- Se usa en: Equipo de hasta cuatro héroes
+- Merge: `cc481e1`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 7 · Módulo 3 · JavaScript moderno
 
-## Módulo 3 · Funciones síncronas y asíncronas
+- Archivo: `packages/dominio/etiqueta.ts`
+- Símbolo: `etiquetaMision`
+- Prueba: npm run typecheck y revisión en el navegador del briefing
+- Se usa en: Misión activa y briefing con import dinámico
+- Merge: `5270202`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 8 · Módulo 3 · Funciones síncronas y asíncronas
 
-## Módulo 4 · Hooks desde cero
+- Archivo: `packages/dominio/cargar.ts`
+- Símbolo: `cargarEnParalelo`
+- Prueba: Revisión en el navegador: cargar, cancelar y reintentar
+- Se usa en: Carga de catálogo y lugares
+- Merge: `8eba4fc`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 9 · Módulo 4 · Hooks desde cero
 
-## Módulo 5 · Gestión de estado global
+- Archivo: `labs/vite/src/useCatalogo.ts`
+- Símbolo: `useCatalogo`
+- Prueba: Revisión en el navegador: ocultar el catálogo cancela la petición
+- Se usa en: labs/vite/src/Central.tsx
+- Merge: `dd8e981`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 10 · Módulo 5 · Gestión de estado global
 
-## Módulo 5 · Formatos de intercambio
+- Archivo: `packages/dominio/equipoReducer.ts`
+- Símbolo: `equipoReducer`
+- Prueba: tests/equipoReducer.test.ts
+- Se usa en: EquipoContext del laboratorio y de apps/web
+- Merge: `b4e9430`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 11 · Módulo 5 · Formatos de intercambio
 
-## Módulo 4 · Componentes UI modernos
+- Archivo: `packages/dominio/filtros.ts`
+- Símbolo: `serializarFiltros`
+- Prueba: Revisión en el navegador: «Compartir filtros» abre la misma vista
+- Se usa en: Filtros en la URL; comparación en docs/formatos.md
+- Merge: `15c7483`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 12 · Módulo 4 · Componentes UI modernos
 
-## Módulo 3 · Tooling y flujo de desarrollo
+- Archivo: `labs/vite/src/EstadoCatalogo.tsx`
+- Símbolo: `EstadoCatalogo`
+- Prueba: tests/EstadoCatalogo.test.tsx
+- Se usa en: Carga, error, vacío y «Reclutar rápido»
+- Merge: `70423fc`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 13 · Módulo 3 · Tooling y flujo de desarrollo
 
-## Módulo 3 · Testing frontend
+- Archivo: `package.json`
+- Símbolo: `scripts`
+- Prueba: npm run lint, typecheck, test, build y format:check
+- Se usa en: ESLint, Prettier, TypeScript y Vitest
+- Merge: `b23149c`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 14 · Módulo 3 · Testing frontend
 
-## Módulo 4 · Meta-frameworks
+- Archivo: `tests/equipo.contrato.ts`
+- Símbolo: `probarReducer`
+- Prueba: tests/equipo.test.ts
+- Se usa en: Contrato del reducer del equipo
+- Merge: `48ac478`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 15 · Módulo 4 · Meta-frameworks
 
-## Módulo 4 · Arquitecturas de rendering
+- Archivo: `apps/web/components/EnlaceHeroe.tsx`
+- Símbolo: `rutaHeroe`
+- Prueba: npm run build en apps/web; recarga directa de /heroes/3 y /heroes/999
+- Se usa en: Tarjetas del catálogo en Next.js
+- Merge: `fb46047`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 16 · Módulo 4 · Arquitecturas de rendering
 
-## Módulo 5 · Servicios web
+- Archivo: `apps/web/lib/catalogoServidor.ts`
+- Símbolo: `cargarCatalogoServidor`
+- Prueba: curl de /catalogo trae los héroes en el HTML; npm run build marca las rutas
+- Se usa en: Campaña y formación; docs/rendering.md
+- Merge: `945d5ab`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 17 · Módulo 5 · Servicios web
 
-## Módulo 5 · REST API
+- Archivo: `apps/web/lib/servicios.ts`
+- Símbolo: `obtenerHeroes`
+- Prueba: Peticiones a la API v2: página 1, 404 y 401
+- Se usa en: Catálogo, detalle y guardado del equipo
+- Merge: `f7c8037`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 18 · Módulo 5 · REST API
 
-## Módulo 5 · Autenticación y autorización
+- Archivo: `apps/web/lib/operaciones.ts`
+- Símbolo: `listarEquipos`
+- Prueba: Revisión en el navegador contra una API simulada local; falta con la API real
+- Se usa en: /equipos (components/MisEquipos.tsx)
+- Merge: `b3e9782`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 19 · Módulo 5 · Autenticación y autorización
 
-## Módulo 5 · Formularios complejos
+- Archivo: `apps/web/lib/autenticacion.ts`
+- Símbolo: `iniciarSesion`
+- Prueba: Revisión en el navegador contra una API simulada local; falta con la API real
+- Se usa en: /ingresar y context/sesion.tsx
+- Merge: `3cf1ecd`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 20 · Módulo 5 · Formularios complejos
 
-## Módulo 5 · APIs type-safe
+- Archivo: `apps/web/lib/formulario.ts`
+- Símbolo: `leerFormulario`
+- Prueba: tests/formulario.test.ts
+- Se usa en: PanelEquipo con React Hook Form y Zod
+- Merge: `c5f112f`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 21 · Módulo 5 · APIs type-safe
 
-## Módulo 5 · GraphQL
+- Archivo: `apps/web/lib/respuestaEquipo.ts`
+- Símbolo: `interpretarEquipo`
+- Prueba: tests/respuestaEquipo.test.ts
+- Se usa en: Respuesta de crearEquipo y lista de equipos
+- Merge: `8bd1df4`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 22 · Módulo 5 · GraphQL
 
-## Módulo 4 · Reactividad y signals
+- Archivo: `apps/web/lib/consultas.ts`
+- Símbolo: `consultarMision`
+- Prueba: npm run build en apps/web y comprobador del paso 22
+- Se usa en: Briefing y botón Asignar
+- Merge: `f9a44ef`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 23 · Módulo 4 · Reactividad y signals
 
-## Módulo 6 · WebAssembly
+- Archivo: `labs/signals/src/presupuesto.ts`
+- Símbolo: `crearPresupuesto`
+- Prueba: npm run build en labs/signals (CI) y comprobador del paso 23
+- Se usa en: labs/signals/src/App.tsx
+- Merge: `c3f6ef7`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 24 · Módulo 6 · WebAssembly
 
-## Módulo 6 · Performance web
+- Archivo: `wasm/potencia.wat`
+- Símbolo: `media`
+- Prueba: tests/potenciaWasm.test.ts
+- Se usa en: labs/vite/src/potenciaWasm.ts, con respaldo JavaScript
+- Merge: `96c3910`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 25 · Módulo 6 · Performance web
 
-## Módulo 6 · Desarrollo asistido por IA
+- Archivo: `apps/web/lib/cacheCatalogo.ts`
+- Símbolo: `crearCacheCatalogo`
+- Prueba: tests/cacheCatalogo.test.ts
+- Se usa en: Catálogo y botón Actualizar; docs/performance.md
+- Merge: `f576cad`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 26 · Módulo 6 · Desarrollo asistido por IA
 
-## Módulo 6 · CI/CD y DevOps
+- Archivo: `packages/dominio/normalizarIds.ts`
+- Símbolo: `normalizarIds`
+- Prueba: tests/normalizarIds.test.ts
+- Se usa en: Importar selección; docs/ia.md
+- Merge: `d9761a8`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 27 · Módulo 6 · CI/CD y DevOps
 
-## Módulo 6 · Despliegue en producción
+- Archivo: `.github/workflows/ci.yml`
+- Símbolo: `verificar`
+- Prueba: Corrida roja 47721776777 y verde 47721998782; docs/ci.md
+- Se usa en: Cada push y pull request
+- Merge: `ce9a1ed`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 28 · Módulo 6 · Despliegue en producción
 
-## Módulo 6 · Profesionalización frontend
+- Archivo: `scripts/comprobarPublicacion.ts`
+- Símbolo: `comprobarPublicacion`
+- Prueba: tests/comprobarPublicacion.test.ts
+- Se usa en: scripts/verificar.ts; docs/despliegue.md (publicación pendiente)
+- Merge: `7c24998`
+- Qué aprendí:
 
-Archivo y símbolo:
-Prueba o captura:
-Qué aprendí:
-Pendiente:
+## Paso 29 · Módulo 6 · Profesionalización frontend
+
+- Archivo: `packages/dominio/revisarEntrega.ts`
+- Símbolo: `revisarEntrega`
+- Prueba: tests/revisarEntrega.test.ts y tests/evidencias.test.ts
+- Se usa en: Índice de este archivo
+- Merge: rama `paso-29-entrega`
+- Qué aprendí:
