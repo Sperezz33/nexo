@@ -8,6 +8,8 @@ import { TarjetaHeroe } from "./TarjetaHeroe";
 import { EstadoCatalogo } from "./EstadoCatalogo";
 import { useCatalogo } from "./useCatalogo";
 import { useEquipo } from "./useEquipo";
+import { useMedia } from "./useMedia";
+import { potenciaEquipo } from "./potenciaWasm";
 
 // Import dinámico: el briefing solo se descarga cuando alguien lo abre. En el build
 // aparece como un chunk aparte (BriefingMision-*.js) que no está en la carga inicial.
@@ -31,6 +33,7 @@ export function Central() {
     history.replaceState(null, "", `${location.pathname}?${parametros}`);
   }, [consulta]);
   const [verBriefing, setVerBriefing] = useState(false);
+  const calculadora = useMedia();
 
   const nada = () => {};
   if (catalogo.estado === "cargando") {
@@ -63,6 +66,8 @@ export function Central() {
   // Integrantes derivados: IDs del Context + datos del catálogo remoto.
   const equipo = heroes.filter(heroe => ids.includes(heroe.id));
   const resumen = resumirEquipo(equipo);
+  // Paso 24: la potencia se calcula con la media de potencia.wasm (o el respaldo JS).
+  const potencia = calculadora ? potenciaEquipo(equipo, calculadora.media) : resumen.potencia;
 
   return (
     <>
@@ -112,7 +117,11 @@ export function Central() {
         <p role="status" className="seleccion">
           {equipo.length === 0
             ? "Aún no has reclutado a nadie."
-            : `${resumen.coste} créditos · ${resumen.potencia} de potencia · roles: ${resumen.roles.join(", ")}`}
+            : `${resumen.coste} créditos · ${potencia} de potencia · roles: ${resumen.roles.join(", ")}`}
+        </p>
+        <p className="motor">
+          Potencia calculada con {calculadora?.origen ?? "JavaScript (cargando WebAssembly…)"}
+          {calculadora?.aviso && ` · respaldo activo: ${calculadora.aviso}`}
         </p>
         <ul>
           {equipo.map(integrante => (
