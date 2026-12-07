@@ -19,7 +19,7 @@ import {
 import {
   asignacionSchema,
   describirError,
-  equipoApiSchema,
+  validarEquipos,
   validarRespuesta,
   type Asignacion,
   type Equipo,
@@ -68,7 +68,7 @@ export function MisEquipos({ heroes, misiones }: Props) {
       const [equipos, asignaciones] = await Promise.all([listarEquipos(token), listarAsignaciones(token)]);
       return {
         estado: "listo",
-        equipos: validarRespuesta(z.array(equipoApiSchema), equipos),
+        equipos: validarEquipos(equipos),
         asignaciones: validarRespuesta(z.array(asignacionSchema), asignaciones),
       };
     } catch (error) {

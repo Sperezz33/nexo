@@ -12,8 +12,8 @@ export default async function PaginaEquipos() {
       <p className="kicker">Operaciones guardadas</p>
       <h1>Mis equipos</h1>
       <MisEquipos heroes={heroes} misiones={misiones} />
-      <Pendiente pasos={[21, 26]} titulo="Validación de dominio y caché">
-        Valida cada equipo con interpretarEquipo (paso 21) y aplica la estrategia de caché del paso 26.
+      <Pendiente pasos={[26]} titulo="Caché">
+        Aplica la estrategia de caché del paso 26.
       </Pendiente>
     </main>
   );
