@@ -8,9 +8,10 @@ Base ejecutable del laboratorio Vite. Durante el taller construyes el frontend N
 | ------------------------------ | ----------------------------------------------------------------- |
 | Aplicación en Vercel           | https://nexo-ten-omega.vercel.app ([detalle](docs/despliegue.md)) |
 | Repositorio                    | https://github.com/Sperezz33/nexo                                 |
-| Commit de entrega (pasos 1–29) | `c34678b`                                                         |
+| Commit de entrega (pasos 1–36) | `50ca72f`                                                         |
 
-Los commits posteriores a `c34678b` no cambian el código de la aplicación: solo documentación y configuración.
+Los commits posteriores a `50ca72f` solo cambian documentación. Los pasos 30 a 36 (sistema de diseño) están en
+`packages/estilos`, con sus capturas en [docs/evidencias.md](docs/evidencias.md).
 
 ### Matriz de las 29 evidencias
 
