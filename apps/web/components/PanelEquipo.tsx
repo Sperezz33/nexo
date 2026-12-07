@@ -9,9 +9,9 @@ import { resumirEquipo, rolesFaltantes } from "../../../packages/dominio/resumir
 import { useEquipo } from "../context/equipo";
 import { useSesion } from "../context/sesion";
 import { equipoSchema, type DatosEquipo, type EntradaFormulario } from "../lib/formulario";
-import { interpretarEquipo } from "../lib/respuestaEquipo";
+import { asignarEquipo } from "../lib/consultas";
+import { interpretarEquipo, type Equipo } from "../lib/respuestaEquipo";
 import { crearEquipo } from "../lib/servicios";
-import { Pendiente } from "./Pendiente";
 
 type Props = {
   mision: Mision;
@@ -23,7 +23,13 @@ type Props = {
 export function PanelEquipo({ mision, heroes }: Props) {
   const { ids, despachar } = useEquipo();
   const { sesion, limpiarSesion } = useSesion();
-  const [guardado, setGuardado] = useState<string | null>(null);
+  const [guardado, setGuardado] = useState<Equipo | null>(null);
+  const [asignacion, setAsignacion] = useState<
+    | { estado: "inactivo" }
+    | { estado: "enviando" }
+    | { estado: "hecho"; id: number }
+    | { estado: "error"; mensaje: string }
+  >({ estado: "inactivo" });
 
   const {
     register,
@@ -51,6 +57,7 @@ export function PanelEquipo({ mision, heroes }: Props) {
   const guardar = async (datos: DatosEquipo) => {
     if (!sesion) return;
     setGuardado(null);
+    setAsignacion({ estado: "inactivo" });
     try {
       // Paso 21: la respuesta se valida antes de renderizarla. Un fallo de formato no es
       // un rechazo HTTP ni de red: el equipo pudo guardarse, pero no se puede mostrar.
@@ -61,9 +68,7 @@ export function PanelEquipo({ mision, heroes }: Props) {
         });
         return;
       }
-      setGuardado(
-        `${resultado.equipo.nombre} (ID ${resultado.equipo.id}, potencia ${resultado.equipo.potencia})`,
-      );
+      setGuardado(resultado.equipo);
     } catch (error) {
       const status = (error as { status?: number }).status;
       if (status === 401) limpiarSesion();
@@ -74,6 +79,20 @@ export function PanelEquipo({ mision, heroes }: Props) {
             ? `Sin conexión con la API: ${(error as Error).message}. Vuelve a intentarlo.`
             : `${(error as Error).message} (${status})`,
       });
+    }
+  };
+
+  // Paso 22: mutación GraphQL asignarEquipo. Un `errors` con HTTP 200 también es fallo
+  // (por ejemplo, un equipo que no cumple los requisitos de la misión) y permite reintentar.
+  const asignar = async () => {
+    if (!sesion || !guardado) return;
+    setAsignacion({ estado: "enviando" });
+    try {
+      const hecha = await asignarEquipo(sesion.token, { equipoId: guardado.id, misionId: mision.id });
+      setAsignacion({ estado: "hecho", id: hecha.id });
+    } catch (error) {
+      if ((error as { status?: number }).status === 401) limpiarSesion();
+      setAsignacion({ estado: "error", mensaje: (error as Error).message });
     }
   };
 
@@ -152,7 +171,11 @@ export function PanelEquipo({ mision, heroes }: Props) {
             <button type="submit" className="boton-primario" disabled={isSubmitting}>
               {isSubmitting ? "Guardando…" : "Guardar equipo"}
             </button>
-            {guardado && <p role="status">Equipo guardado: {guardado}</p>}
+            {guardado && (
+              <p role="status">
+                Equipo guardado: {guardado.nombre} (ID {guardado.id}, potencia {guardado.potencia})
+              </p>
+            )}
             {errors.root?.servidor && <p role="alert">{errors.root.servidor.message}</p>}
           </>
         ) : (
@@ -161,10 +184,24 @@ export function PanelEquipo({ mision, heroes }: Props) {
           </p>
         )}
       </form>
-      <Pendiente pasos={[22]} titulo="Asignar a la misión">
-        Valida la respuesta con interpretarEquipo (paso 21) y asigna el equipo a la misión con asignarEquipo
-        por GraphQL (paso 22) o con crearAsignacion.
-      </Pendiente>
+      {guardado && sesion && (
+        <div className="asignar">
+          <button type="button" onClick={asignar} disabled={asignacion.estado === "enviando"}>
+            {asignacion.estado === "enviando"
+              ? "Asignando…"
+              : asignacion.estado === "error"
+                ? "Reintentar asignación"
+                : `Asignar a ${mision.nombre}`}
+          </button>
+          {asignacion.estado === "hecho" && (
+            <p role="status">
+              Equipo asignado a la misión (asignación {asignacion.id}).{" "}
+              <Link href="/equipos">Ver mis equipos</Link>
+            </p>
+          )}
+          {asignacion.estado === "error" && <p role="alert">{asignacion.mensaje}</p>}
+        </div>
+      )}
     </aside>
   );
 }

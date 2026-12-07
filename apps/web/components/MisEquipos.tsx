@@ -5,10 +5,10 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { z } from "zod";
 import type { Heroe, Mision } from "../../../packages/dominio/tipos";
 import { useSesion } from "../context/sesion";
+import { asignarEquipo } from "../lib/consultas";
 import {
   actualizarAsignacion,
   actualizarEquipo,
-  crearAsignacion,
   eliminarAsignacion,
   eliminarEquipo,
   listarAsignaciones,
@@ -162,9 +162,10 @@ export function MisEquipos({ heroes, misiones }: Props) {
     evento.preventDefault();
     if (!token) return;
     const form = new FormData(evento.currentTarget);
+    // Paso 22: el botón Asignar usa la mutación GraphQL; luego operar() vuelve a consultar la lista.
     await operar(
       () =>
-        crearAsignacion(token, {
+        asignarEquipo(token, {
           equipoId: Number(form.get("equipoId")),
           misionId: Number(form.get("misionId")),
         }),
