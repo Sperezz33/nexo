@@ -53,3 +53,12 @@ describe("estilos base (paso 33)", () => {
     expect(css).toContain("@media (prefers-reduced-motion: reduce)");
   });
 });
+
+describe("componentes con tokens (paso 36)", () => {
+  const css = readFileSync("apps/web/components/TarjetaHeroe.module.css", "utf8");
+
+  test("la tarjeta no escribe colores ni espacios a mano", () => {
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|rgb|hsl/i);
+    expect(css).not.toMatch(/(padding|margin|gap|font-size):[^;]*\d(px|rem)/);
+  });
+});

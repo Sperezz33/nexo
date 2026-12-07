@@ -2,36 +2,31 @@
 .rejilla-heroes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 1.25rem;
-  margin-top: 1.5rem;
+  gap: var(--espacio-5);
+  margin-top: var(--espacio-5);
   padding: 0;
   list-style: none;
 }
-.tarjeta-heroe {
+.tarjeta-mision {
   display: grid;
-  gap: 0.4rem;
-  padding: 1rem;
-  border: 1px solid var(--color-borde);
-  border-radius: 8px;
+  gap: var(--espacio-2);
+  padding: var(--espacio-4);
 }
-.tarjeta-heroe.seleccionada {
-  outline: 3px solid var(--color-acento);
-}
-.tarjeta-heroe h3 a,
+h3 a,
 .pagina main a,
 .pagina > a {
   text-decoration: underline;
 }
 .retrato {
   aspect-ratio: 1;
-  border-radius: 6px;
+  border-radius: var(--radio-sm);
   background-repeat: no-repeat;
 }
 .estadisticas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.25rem;
-  font-size: 0.8125rem;
+  gap: var(--espacio-1);
+  font-size: var(--texto-sm);
 }
 .estadisticas dd {
   font-weight: 700;
@@ -39,17 +34,17 @@
 .expediente {
   display: grid;
   grid-template-columns: minmax(0, 260px) 1fr;
-  gap: 2rem;
-  margin-top: 1.5rem;
+  gap: var(--espacio-6);
+  margin-top: var(--espacio-5);
 }
 .campo {
   display: grid;
-  gap: 0.25rem;
-  margin: 0.75rem 0;
+  gap: var(--espacio-1);
+  margin: var(--espacio-3) 0;
 }
 .campo input,
 .campo select {
-  padding: 0.5rem;
+  padding: var(--espacio-2);
   font: inherit;
 }
 .error-campo,
@@ -58,7 +53,7 @@
 }
 button {
   font: inherit;
-  padding: 0.4rem 0.9rem;
+  padding: var(--espacio-2) var(--espacio-4);
   cursor: pointer;
 }
 @media (max-width: 700px) {
@@ -76,42 +71,42 @@ button {
 }
 .panel-equipo ol {
   display: grid;
-  gap: 0.5rem;
-  margin: 1rem 0;
-  padding-left: 1.25rem;
+  gap: var(--espacio-2);
+  margin: var(--espacio-4) 0;
+  padding-left: var(--espacio-5);
 }
 .lista-equipos {
   display: grid;
-  gap: 1rem;
-  margin: 1rem 0;
+  gap: var(--espacio-4);
+  margin: var(--espacio-4) 0;
   padding: 0;
   list-style: none;
 }
 .lista-equipos > li {
-  padding: 1rem;
+  padding: var(--espacio-4);
   border: 1px solid var(--color-borde);
-  border-radius: 8px;
+  border-radius: var(--radio-md);
 }
 .fila-formulario {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  margin: 1rem 0;
+  gap: var(--espacio-2);
+  margin: var(--espacio-4) 0;
 }
 .opcion {
   display: inline-flex;
-  gap: 0.25rem;
-  margin: 0.25rem 0.75rem 0.25rem 0;
+  gap: var(--espacio-1);
+  margin: var(--espacio-1) var(--espacio-3) var(--espacio-1) 0;
 }
 fieldset {
-  margin: 1rem 0;
-  padding: 0.75rem;
+  margin: var(--espacio-4) 0;
+  padding: var(--espacio-3);
   border: 1px solid var(--color-borde);
 }
 dialog {
   margin: auto;
-  padding: 1.5rem;
+  padding: var(--espacio-5);
   border: 1px solid var(--color-borde-fuerte);
   border-radius: var(--radio-lg);
   background: var(--color-superficie-elevada);
