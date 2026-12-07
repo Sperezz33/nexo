@@ -30,7 +30,7 @@
 }
 .marca {
   font-family: var(--fuente-titulo);
-  font-size: 1.75rem;
+  font-size: var(--texto-lg);
   font-weight: 700;
   letter-spacing: -0.04em;
 }
