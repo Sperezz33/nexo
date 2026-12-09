@@ -14,7 +14,8 @@ function base(): string {
 // 204 → undefined sin leer JSON (no tiene cuerpo).
 async function pedir(token: string, ruta: string, metodo = "GET", cuerpo?: unknown): Promise<unknown> {
   const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
-  const init: RequestInit = { method: metodo, headers };
+  // Datos privados: ni el navegador ni un intermediario deben guardarlos.
+  const init: RequestInit = { method: metodo, headers, cache: "no-store" };
   if (cuerpo !== undefined) {
     headers["Content-Type"] = "application/json";
     init.body = JSON.stringify(cuerpo);
