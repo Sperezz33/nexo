@@ -1,0 +1,45 @@
+/* Portada de la campaña: la imagen de Ciudad Nexo detrás del texto. Solo tokens. */
+.portada {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 35rem;
+  overflow: hidden;
+  border-radius: var(--radio-lg);
+}
+
+.imagen {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+/* El degradado oscurece el lado del texto para que se lea sobre cualquier parte de la imagen. */
+.portada::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    var(--color-fondo-profundo) 20%,
+    color-mix(in srgb, var(--color-fondo-profundo) 75%, transparent) 50%,
+    transparent 80%
+  );
+}
+
+.texto {
+  max-width: 40rem;
+  padding: var(--espacio-7) var(--espacio-6);
+}
+
+@media (max-width: 700px) {
+  .portada::after {
+    background: color-mix(in srgb, var(--color-fondo-profundo) 72%, transparent);
+  }
+
+  .texto {
+    padding: var(--espacio-6) var(--espacio-4);
+  }
+}

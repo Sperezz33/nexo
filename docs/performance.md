@@ -50,3 +50,13 @@ el recorte con `background-position` no cambia.
 
 La caché mejora el TTFB (el servidor ya no espera a la API); la imagen optimizada es lo que mueve el LCP. La
 primera ejecución de cada serie llena la caché (TTFB 171 ms) y por eso se repite tres veces.
+
+## Estrategia de caché por tipo de dato
+
+| Dato                         | Dónde                                     | Cuándo se vuelve a pedir                       |
+| ---------------------------- | ----------------------------------------- | ---------------------------------------------- |
+| Catálogo y héroes (públicos) | Memoria del servidor (`cacheCatalogo.ts`) | Al pulsar «Actualizar catálogo» o al reiniciar |
+| Equipos y asignaciones       | No se guardan (`cache: "no-store"`)       | Al entrar y después de cada cambio             |
+| Imágenes de la API           | Optimizador de Next (`/_next/image`)      | Según su propia caché                          |
+
+Los datos privados no pasan por la caché del servidor porque la comparten todas las sesiones.
