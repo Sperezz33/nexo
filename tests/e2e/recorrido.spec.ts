@@ -38,6 +38,12 @@ async function ingresar(page: Page) {
   ).toBeVisible();
 }
 
+// Adaptación de este proyecto: la sesión vive solo en memoria (Context), así que un page.goto()
+// la borra. Después de ingresar se navega con los enlaces de la propia app, como lo haría una persona.
+async function irPorEnlace(page: Page, nombre: RegExp) {
+  await page.getByRole("link", { name: nombre }).first().click();
+}
+
 test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ page }) => {
   const nombre = `Prueba ${Date.now().toString(36)}`;
   const nuevoNombre = `${nombre} editado`;
@@ -47,7 +53,9 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
   });
 
   await test.step("2. Reclutar dos héroes en la formación de la misión 1", async () => {
-    await page.goto("/formacion/1");
+    await irPorEnlace(page, /^campaña$/i);
+    await irPorEnlace(page, /empezar la primera misión/i);
+    await expect(page).toHaveURL(/\/formacion\/1$/);
     const botones = page.getByRole("button", { name: textos.reclutar });
     await expect(
       botones.first(),
@@ -69,7 +77,7 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
   await test.step("4. Recargar, volver a ingresar y encontrar el equipo en /equipos", async () => {
     await page.reload();
     await ingresar(page);
-    await page.goto("/equipos");
+    await irPorEnlace(page, /^mis equipos$/i);
     await expect(
       page.getByText(nombre, { exact: true }),
       "El equipo no aparece tras recargar: /equipos debe consultar la API, no un estado local.",
