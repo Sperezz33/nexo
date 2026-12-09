@@ -1,6 +1,29 @@
 # NEXO · Taller guiado
 
-Base ejecutable del laboratorio Vite. Durante el taller construyes el frontend Next.js y consumes la API docente. La docente proporciona el backend, la autenticación del servidor y la base de datos; no debes implementarlos. Consulta /guias/nexo-api-estudiante.md para usar la API v2.
+Base ejecutable del laboratorio Vite. Durante el taller construyes el frontend Next.js y consumes la API docente. La docente proporciona el backend, la autenticación del servidor y la base de datos; no debes implementarlos. Consulta https://frontend-ucaldas-yanethm.fly.dev/guias/nexo-api-estudiante.md para usar la API v2.
+
+## Inicio
+
+Necesitas Node 22.12 o superior. Desde la carpeta del repositorio:
+
+1. `npm ci` instala las dependencias (la primera vez también sirve `npm install`). Si tienes `npm run dev` abierto, ciérralo antes: en Windows puede bloquear archivos de `node_modules` y la instalación falla por permisos.
+2. `cp .env.example .env` es opcional. Solo fija `VITE_API_URL` (la API v1 del laboratorio); sin el archivo usa esa misma URL por defecto.
+3. `npm run dev` abre el laboratorio Vite en http://localhost:5173. Debes ver 18 héroes o un error con botón de reintento.
+4. `npm test` debe terminar con 68 pruebas aprobadas.
+5. `npm run lint && npm run build` deben terminar sin errores.
+
+### La app Next.js (`apps/web`)
+
+La app publicada vive en `apps/web` y usa la API v2:
+
+```sh
+cd apps/web
+cp .env.example .env.local   # NEXT_PUBLIC_NEXO_API apunta a la API v2
+npm install
+npm run dev                  # http://localhost:3000
+```
+
+`npm run build` y `npm start` generan y sirven la versión de producción. Su prueba de recorrido (`tests/e2e/recorrido.spec.ts`) necesita una cuenta propia; está explicada en [la guía de la prueba](https://frontend-ucaldas-yanethm.fly.dev/guias/nexo-prueba-recorrido.md).
 
 ## Entrega
 
@@ -51,21 +74,18 @@ Detalle en [docs/evidencias.md](docs/evidencias.md).
 
 ### Antes de entregar falta
 
-- Probar login, equipos y asignaciones con la API real y una cuenta propia.
-- Ejecutar la prueba de recorrido (`tests/e2e/recorrido.spec.ts`).
-- Pedir a otra persona que siga este README desde cero, registrar su comentario y una mejora.
+- Ejecutar la prueba de recorrido (`tests/e2e/recorrido.spec.ts`) con una cuenta propia.
 - Ensayar la defensa de cinco minutos.
 
-## Inicio
+Ya hecho: login, equipos, asignaciones y el 403 de coordinación probados a mano en la app publicada; el README
+seguido desde cero en una copia limpia (ver abajo).
 
-Usa Node 22.12 o superior. Abre esta carpeta en VS Code y ejecuta en su terminal:
+### Revisión del README
 
-```sh
-npm install
-npm run dev
-```
-
-Abre la URL que indica Vite. Debes ver 18 héroes o un error con reintento. Guarda package-lock.json y usa npm ci en las siguientes instalaciones.
+Una copia limpia del repositorio se siguió paso a paso. Instalación, `npm run dev`, `typecheck`, `lint`, `build`
+y las 68 pruebas pasaron. Comentarios: faltaba cómo correr `apps/web`, cómo crear `.env`, y la matriz de
+evidencias estaba antes de las instrucciones; `npm ci` falla en Windows si `npm run dev` sigue abierto.
+Mejora aplicada: «Inicio» pasó al principio como lista numerada, con `apps/web` y esa advertencia.
 
 ## Cada paso
 
@@ -84,9 +104,9 @@ nexo-taller/
   labs/vite/          Laboratorio inicial, ya ejecutable
   packages/dominio/  Tipos y funciones compartidas
   plantillas/web/    Esqueleto de apps/web: se copia en el paso 15
-  apps/web/          Crear con Next.js en el paso 15
-  labs/signals/      Crear en el paso 23
-  wasm/              Crear en el paso 24
+  apps/web/          App Next.js (paso 15 en adelante)
+  labs/signals/      Pasos 23 en adelante
+  wasm/              Paso 24
   packages/estilos/  Sistema de tokens, pasos 30 a 36
   tests/             Añadir durante el taller
   docs/              Evidencias y decisiones
@@ -100,12 +120,12 @@ El laboratorio Vite (pasos 1 a 14) usa el catálogo v1, de solo lectura, con VIT
 
 ## Cuenta coordinadora
 
-Registra dos cuentas propias. Escribe a la docente desde tu correo institucional con el asunto «NEXO · cuenta coordinadora» y solo el alias de la segunda; nunca la clave. Detalle en /guias/nexo-api-estudiante.md.
+Registra dos cuentas propias. Escribe a la docente desde tu correo institucional con el asunto «NEXO · cuenta coordinadora» y solo el alias de la segunda; nunca la clave. Detalle en https://frontend-ucaldas-yanethm.fly.dev/guias/nexo-api-estudiante.md.
 
 ## Antes de entregar
 
-- Publica apps/web en Vercel: /guias/nexo-publicar-estudiante.md
-- Ejecuta la prueba de recorrido (playwright.config.ts y tests/e2e/recorrido.spec.ts): /guias/nexo-prueba-recorrido.md
+- Publica apps/web en Vercel: https://frontend-ucaldas-yanethm.fly.dev/guias/nexo-publicar-estudiante.md
+- Ejecuta la prueba de recorrido (playwright.config.ts y tests/e2e/recorrido.spec.ts): https://frontend-ucaldas-yanethm.fly.dev/guias/nexo-prueba-recorrido.md
 - Revisa docs/evidencias-ejemplo.md antes de completar docs/evidencias.md.
 - Practica con el simulacro de sustentación de la página del reto.
 
