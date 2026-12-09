@@ -4,3 +4,7 @@ dist
 .env*
 !.env.example
 .vercel
+
+# Informes de Playwright: las trazas pueden incluir lo que se escribe en los formularios
+test-results/
+playwright-report/
