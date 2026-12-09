@@ -44,6 +44,9 @@ async function irPorEnlace(page: Page, nombre: RegExp) {
   await page.getByRole("link", { name: nombre }).first().click();
 }
 
+// El nombre del equipo también aparece en los desplegables de Asignaciones: se busca el de la lista.
+const enLista = (page: Page, nombre: string) => page.locator("strong").getByText(nombre, { exact: true });
+
 test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ page }) => {
   const nombre = `Prueba ${Date.now().toString(36)}`;
   const nuevoNombre = `${nombre} editado`;
@@ -79,7 +82,7 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
     await ingresar(page);
     await irPorEnlace(page, /^mis equipos$/i);
     await expect(
-      page.getByText(nombre, { exact: true }),
+      enLista(page, nombre),
       "El equipo no aparece tras recargar: /equipos debe consultar la API, no un estado local.",
     ).toBeVisible();
   });
@@ -90,7 +93,7 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
     await fila().getByRole("button", { name: textos.editar }).click();
     await page.getByLabel(textos.nombreEquipo).fill(nuevoNombre);
     await page.getByRole("button", { name: textos.guardarCambios }).click();
-    await expect(page.getByText(nuevoNombre, { exact: true })).toBeVisible();
+    await expect(enLista(page, nuevoNombre)).toBeVisible();
   });
 
   await test.step("6. Eliminar el equipo", async () => {
@@ -99,7 +102,7 @@ test("flujo completo: crear, recuperar, editar y eliminar un equipo", async ({ p
     const confirmar = page.getByRole("dialog").getByRole("button", { name: textos.confirmarEliminar });
     if (await confirmar.isVisible().catch(() => false)) await confirmar.click();
     await expect(
-      page.getByText(nuevoNombre, { exact: true }),
+      enLista(page, nuevoNombre),
       "El equipo sigue en la lista: después de DELETE (204) vuelve a consultar GET /equipos.",
     ).toHaveCount(0);
   });
