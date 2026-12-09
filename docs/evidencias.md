@@ -289,3 +289,18 @@ laboratorio Vite y por `apps/web`. Pruebas: `tests/estilos.test.ts` y `tests/con
 
 Coinciden el fondo, la tipografía (DM Sans y Space Grotesk), el botón primario y la imagen de portada. La
 composición y los textos son propios.
+
+## Reflexión final
+
+Con NEXO aprendí sobre todo a organizar un proyecto grande en el orden correcto: primero el diseño y los datos,
+luego la interfaz, después la conexión con la API y al final el rendimiento y la publicación. Tener ese orden me
+evitó rehacer cosas.
+
+En código, mejoré mucho con React y Next.js. Entendí mejor cómo partir la interfaz en componentes pequeños y
+reutilizarlos, por ejemplo la tarjeta de héroe y la de misión, en vez de repetir código. También aprendí qué se
+renderiza en el servidor y qué en el navegador, y por qué los datos públicos se pueden guardar en caché pero los
+privados no.
+
+Trabajé con roles: la API distingue operador y coordinador, y mi app muestra cada vista según el rol y responde
+bien cuando la API rechaza una acción con 401 o 403. Por último, aprendí a publicar en Vercel con comprobaciones
+antes de promover una versión, y a documentar con evidencias lo que hice.
