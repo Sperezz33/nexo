@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { etiquetaMision, primerRol } from "../../../packages/dominio/etiqueta";
 import { catalogoValidado } from "../lib/catalogo";
 import { API_NEXO } from "../lib/config";
 import styles from "./portada.module.css";
+import { ListaMisiones } from "../components/ListaMisiones";
 
 // La imagen sale del mismo servidor que la API y pasa por el optimizador de Next.
 const PORTADA = new URL("/imagenes/nexo/guardianes.png", API_NEXO).href;
@@ -38,21 +38,7 @@ export default async function Campana() {
 
       <section aria-labelledby="titulo-misiones">
         <h2 id="titulo-misiones">Misiones</h2>
-        <ul className="rejilla-heroes" aria-label="Misiones">
-          {misiones.map(mision => {
-            const { nombre, presupuesto } = etiquetaMision(mision);
-            return (
-              <li key={mision.id} className="tarjeta-mision superficie">
-                <h3>{nombre}</h3>
-                <p>
-                  Presupuesto: {presupuesto} créditos · Objetivo: {mision.objetivo} de potencia
-                </p>
-                <p>Roles: {mision.rolesRequeridos.join(", ") || primerRol(mision)}</p>
-                <Link href={`/formacion/${mision.id}`}>Formar equipo</Link>
-              </li>
-            );
-          })}
-        </ul>
+        <ListaMisiones misiones={misiones} />
       </section>
     </main>
   );
