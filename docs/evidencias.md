@@ -311,3 +311,6 @@ antes de promover una versión, y a documentar con evidencias lo que hice.
 guía de la API pide guardar el token solo en memoria, así que un `page.goto()` después de ingresar borra la
 sesión. La prueba original navegaba así, por lo que fallaba en el paso 3. Ahora navega con los enlaces de la app
 («Campaña», «Empezar la primera misión», «Mis equipos»), como lo haría una persona, y no se cambió nada de la app.
+
+También se acotó el localizador del nombre al texto de la lista de equipos, porque ese nombre aparece además en los
+desplegables de Asignaciones y Playwright, en modo estricto, rechaza dos coincidencias.
