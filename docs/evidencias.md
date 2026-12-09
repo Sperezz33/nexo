@@ -287,5 +287,5 @@ laboratorio Vite y por `apps/web`. Pruebas: `tests/estilos.test.ts` y `tests/con
 | ----------------------------------- | ---------------------------------------------- |
 | ![Mi app](capturas/campana-app.jpg) | ![Referencia](capturas/campana-referencia.jpg) |
 
-Coinciden el fondo, la tipografía (DM Sans y Space Grotesk) y el botón primario. No coinciden la
-composición ni la imagen de portada, que en mi app sigue pendiente.
+Coinciden el fondo, la tipografía (DM Sans y Space Grotesk), el botón primario y la imagen de portada. La
+composición y los textos son propios.
