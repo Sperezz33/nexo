@@ -304,3 +304,10 @@ privados no.
 Trabajé con roles: la API distingue operador y coordinador, y mi app muestra cada vista según el rol y responde
 bien cuando la API rechaza una acción con 401 o 403. Por último, aprendí a publicar en Vercel con comprobaciones
 antes de promover una versión, y a documentar con evidencias lo que hice.
+
+## Prueba de recorrido (Playwright)
+
+`tests/e2e/recorrido.spec.ts` se ejecuta contra la app publicada con una cuenta de operador propia. Adaptación: la
+guía de la API pide guardar el token solo en memoria, así que un `page.goto()` después de ingresar borra la
+sesión. La prueba original navegaba así, por lo que fallaba en el paso 3. Ahora navega con los enlaces de la app
+(«Campaña», «Empezar la primera misión», «Mis equipos»), como lo haría una persona, y no se cambió nada de la app.
